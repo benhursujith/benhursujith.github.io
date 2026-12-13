@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game scores</title>
-<meta name="claude:search" content="A phone-friendly scorekeeper for card games, with a bottom tab for each of Flip 7, Dutch Blitz and Uno. In Flip 7 you tap each player's number cards, modifiers or bust and it totals the round. In Dutch Blitz you type cards played to the centre and cards left in the Blitz pile. In Uno you type what each losing player is left holding and the lowest total wins. Each tab has a leaderboard, progress to the target and an editable round history, on a teal card-table background.">
+<meta name="claude:search" content="A phone-friendly scorekeeper for card games. The home screen lets you pick Flip 7, Dutch Blitz or Uno Fast; each game has an illustrated how-to-play guide, then you add players and score each round. Flip 7 rounds are scored by tapping cards, Dutch Blitz and Uno by typing card counts, with a leaderboard and editable round history on a teal card-table background.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -22,22 +22,51 @@ button:disabled{cursor:default}
 .ghost:disabled{opacity:.35}
 .prim{background:var(--sun);color:var(--ink);font:600 18px Fredoka,sans-serif;height:54px;border-radius:14px;box-shadow:0 3px 0 #c9921a}
 .mut{color:var(--mut)}.bust{color:var(--cor);font-weight:800}.f7{color:var(--sun);font-weight:800}
+h1{font:600 32px/1.05 Fredoka,sans-serif;margin:0}
+.fan{position:relative;width:46px;height:48px;flex:none}
+.fan i{position:absolute;left:10px;top:4px;width:26px;height:38px;background:var(--card);border-radius:5px;font:600 15px/38px Fredoka,sans-serif;font-style:normal;text-align:center;box-shadow:0 2px 0 rgb(0 0 0/.3);transform-origin:50% 130%}
+.fan i:nth-child(1){transform:rotate(-20deg);color:#d23b2a}.fan i:nth-child(2){color:#1f6fd6}.fan i:nth-child(3){transform:rotate(20deg);color:#9a3fc0}
+.fan.db i:nth-child(3){color:#1d8a3a}
+.fan.uno i{color:#fff}.fan.uno i:nth-child(1){background:#d72a1f}.fan.uno i:nth-child(2){background:#1f63c7}.fan.uno i:nth-child(3){background:#2f9a46}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div id="tabF7" role="tabpanel" aria-labelledby="tF7">
 <style>
-.top{display:flex;align-items:center;gap:12px;max-width:720px;margin:auto;padding:20px 16px 12px}
-.fan{position:relative;width:46px;height:48px;flex:none}
-.fan i{position:absolute;left:10px;top:4px;width:26px;height:38px;background:var(--card);border-radius:5px;font:600 15px/38px Fredoka,sans-serif;font-style:normal;text-align:center;box-shadow:0 2px 0 rgb(0 0 0/.3);transform-origin:50% 130%}
-.fan i:nth-child(1){transform:rotate(-20deg);color:#d23b2a}.fan i:nth-child(2){color:#1f6fd6}.fan i:nth-child(3){transform:rotate(20deg);color:#9a3fc0}
-h1{font:600 32px/1.05 Fredoka,sans-serif;margin:0}
-#sub{margin:4px 0 0;color:var(--mut);font-size:15px}
-#newBtn{margin-left:auto;flex:none}
-main{max-width:720px;margin:auto;padding:0 16px 200px}
-.note{background:rgb(255 255 255/.08);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px;color:var(--mut)}
+.home{max-width:720px;margin:auto;padding:28px 16px 40px}
+.home h1{font-size:44px}
+.home .lede{margin:8px 0 22px;color:var(--mut);font-size:17px}
+.games{display:grid;gap:14px}
+.game{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;text-align:left;background:var(--deep);border-radius:22px;padding:18px 16px;min-height:132px;box-shadow:0 4px 0 rgb(0 0 0/.18)}
+.game b{display:block;font:600 26px/1.1 Fredoka,sans-serif}
+.game .d{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.game em{display:block;font-style:normal;font-weight:800;font-size:14px;margin-top:8px;color:var(--mut)}
+.game em.on{color:var(--sun)}
+.chev{font:600 30px Fredoka,sans-serif;color:var(--sun)}
+.fan.big{width:104px;height:92px}
+.fan.big i{left:29px;top:8px;width:46px;height:66px;border-radius:8px;font-size:24px;line-height:66px;box-shadow:0 3px 0 rgb(0 0 0/.3)}
+.home .foot{margin-top:22px;font-size:14px;color:var(--mut)}
+</style>
+<div id="home" class="home">
+  <h1>Game scores</h1>
+  <p class="lede">Pick a game to keep score. Each game has a quick how-to-play guide, and your scores stay saved on this phone.</p>
+  <div class="games">
+    <button class="game" data-go="flip7"><span class="fan big" aria-hidden="true"><i>3</i><i>7</i><i>12</i></span><span><b>Flip 7</b><span class="d">Push your luck. First to 200.</span><em id="hF7">No game yet</em></span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="game" data-go="dutch-blitz"><span class="fan big db" aria-hidden="true"><i>1</i><i>5</i><i>10</i></span><span><b>Dutch Blitz</b><span class="d">Race to empty your Blitz pile.</span><em id="hDB">No game yet</em></span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="game" data-go="uno"><span class="fan big uno" aria-hidden="true"><i>5</i><i>9</i><i>+2</i></span><span><b>Uno Fast</b><span class="d">Lowest score wins. Ends at 500.</span><em id="hUN">No game yet</em></span><span class="chev" aria-hidden="true">›</span></button>
+  </div>
+  <p class="foot">Scores are kept in this browser only. Add this page to your home screen to keep them safe.</p>
+</div>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:auto;padding:14px 16px 0}
+.back{padding:0 12px 0 6px;font-weight:800;color:var(--sun);background:none}
+.ttl{display:flex;align-items:center;gap:12px;max-width:720px;margin:auto;padding:10px 16px 14px}
+.sub{margin:4px 0 0;color:var(--mut);font-size:15px}
+main{max-width:720px;margin:auto;padding:0 16px 130px}
+.note{background:rgb(255 255 255/.08);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:16px}
+.note b{color:var(--sun)}
 .banner{background:var(--sun);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
 .banner b{display:block;font:600 28px/1.1 Fredoka,sans-serif}
 .banner .row{display:flex;gap:10px;margin-top:12px}
@@ -51,22 +80,8 @@ main{max-width:720px;margin:auto;padding:0 16px 200px}
 .tot{grid-area:tot;font:600 38px/1 Fredoka,sans-serif}
 .bar{grid-area:bar;height:8px;margin-top:10px;background:rgb(255 255 255/.12);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:inherit;background:#7fd0dc;transition:width .4s}
+.pen i{background:#ff9a8f}
 .lead{border-color:var(--sun)!important}.lead .tot{color:var(--sun)}.lead .rk{background:var(--sun);color:var(--ink)}.lead .bar i{background:var(--sun)}
-</style>
-<header class="top">
-  <div class="fan" aria-hidden="true"><i>3</i><i>7</i><i>12</i></div>
-  <div><h1>Flip 7 scores</h1><p id="sub">Round 1 · first to 200</p></div>
-  <button id="newBtn" class="ghost">New game</button>
-</header>
-<main>
-  <p id="sampleNote" class="note" hidden>This is a sample game so you can see how it works. Tap New game to start yours.</p>
-  <div id="banner" class="banner" role="status" hidden>
-    <b id="bTitle"></b><span id="bSub"></span>
-    <div id="bBtns" class="row"><button id="rematch">Rematch</button><button id="bNew">New players</button></div>
-  </div>
-  <ol id="board" class="board"></ol>
-
-<style>
 .hist{margin-top:28px}
 .hist h2{font:600 22px Fredoka,sans-serif;margin:0}
 .hist p{margin:2px 0 10px;font-size:14px}
@@ -78,31 +93,116 @@ tbody tr{cursor:pointer}
 tfoot th,tfoot td{border:0;font:600 19px Fredoka,sans-serif;padding-top:10px}
 .rb{min-height:36px;min-width:44px;background:var(--deep);border-radius:10px;font-weight:800}
 sup.f7{font-size:13px;margin-left:3px}
-</style>
-  <section class="hist">
-    <h2>Rounds</h2>
-    <p class="mut">Tap a round number to fix or delete it.</p>
-    <p id="histEmpty" class="mut" hidden>No rounds yet. Each round you score lands here.</p>
-    <div id="hist" class="scroll"></div>
-  </section>
-</main>
-
-<style>
-.cta{position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom,0px));padding:12px 16px;background:linear-gradient(transparent,var(--felt) 40%);z-index:5}
-#scoreBtn{display:block;width:100%;max-width:560px;margin:auto;height:58px;font-size:21px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(160px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgb(0 0 0/.35);z-index:20;width:max-content;max-width:calc(100% - 32px);font-weight:700}
+.how{margin-top:24px;background:var(--deep);border-radius:18px;padding:0 14px}
+.how summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 21px Fredoka,sans-serif}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:'+';font-size:28px;color:var(--sun)}
+.how[open] summary::after{content:'−'}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{display:grid;gap:6px;background:var(--felt);border-radius:14px;padding:14px}
+.step h3{margin:0;font:600 19px/1.2 Fredoka,sans-serif}
+.step p{margin:0;font-size:16px}
+.pic{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.mc{--c:#1d1a16;display:inline-grid;place-items:center;width:36px;height:50px;flex:none;border-radius:7px;background:var(--card);color:var(--c);font:600 18px/1 Fredoka,sans-serif;box-shadow:0 2px 0 rgb(0 0 0/.3)}
+.mc.f{background:var(--c);color:#fff}.mc.f.y{color:var(--ink)}
+.mc.w{width:auto;min-width:36px;padding:0 9px;font-size:14px}
+.mc.k{background:#1d1a16;color:#fff}
+.mc.bad{box-shadow:0 0 0 3px var(--cor)}
+.mc.dn{background:repeating-linear-gradient(45deg,#2b7685 0 6px,#1d5360 6px 12px);color:#fff;font-size:13px}
+.mc.stk{box-shadow:3px -3px 0 -1px var(--card),6px -6px 0 -2px #d9d3c3,0 2px 0 rgb(0 0 0/.3)}
+.op{font:600 18px Fredoka,sans-serif;color:var(--mut)}
+.res{font:600 22px Fredoka,sans-serif;color:var(--sun)}
+.res.bad{color:var(--cor)}
+.pill{display:inline-grid;place-items:center;height:36px;padding:0 16px;border-radius:99px;font-weight:800;background:var(--sun);color:var(--ink)}
+.pill.o{background:none;border:2px solid var(--sun);color:var(--sun)}
+.cap{display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.src{font-size:13px;color:var(--mut);margin:10px 2px 14px}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--felt) 40%);z-index:5}
+.cta button{display:block;width:100%;max-width:560px;margin:auto;height:58px;font-size:21px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgb(0 0 0/.35);z-index:20;width:max-content;max-width:calc(100% - 32px);font-weight:700}
 .toast button{color:#9a6a00;font-weight:800;padding:0 12px}
-</style>
-<div id="cta" class="cta"><button id="scoreBtn" class="prim">Score round 1</button></div>
-<div id="toast" class="toast" role="status" hidden><span id="tMsg"></span><button id="undo">Undo</button></div>
-
-<style>
 .sheet{position:fixed;inset:0;background:rgb(0 0 0/.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .panel{background:var(--deep);width:100%;max-width:560px;max-height:100%;overflow-y:auto;border-radius:20px 20px 0 0;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sbar{display:grid;grid-template-columns:minmax(76px,auto) 1fr minmax(76px,auto);align-items:center;gap:8px;position:sticky;top:0;background:var(--deep);padding:10px 0 8px;z-index:1}
 .sbar h2{margin:0;text-align:center;font:600 20px Fredoka,sans-serif}
-#save2{color:var(--sun)}
+.sv{color:var(--sun)!important}
+.delb{width:100%;margin-top:12px;color:var(--cor);border:2px dashed rgb(255 106 91/.55);font-weight:800}
+.snav{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:16px;position:sticky;bottom:0;background:var(--deep);padding:8px 0 2px}
+.snav.one{grid-template-columns:1fr}
+.names .nrow{display:flex;gap:8px;margin-bottom:8px}
+.inp{flex:1;height:48px;font-size:16px;background:var(--felt);border:2px solid var(--line);border-radius:12px;padding:0 12px;color:var(--txt)}
+.inp::placeholder{color:var(--mut);opacity:.8}
+.x{width:48px;flex:none;background:rgb(255 255 255/.08);font-size:22px}
+.x:disabled{opacity:.3}
+.addp{width:100%;border:2px dashed var(--line);background:none}
+.tg{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-weight:700}
+.tg .inp{flex:none;width:96px;text-align:center}
+.err{color:var(--cor);font-weight:700;min-height:1.5em;margin:8px 0}
+.startb{width:100%}
+.dhint{font-size:14px;margin:2px 0 0}
+.drow{background:var(--felt);border-radius:14px;padding:10px 12px;margin-top:10px}
+.drow .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.drow .hd b{font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs{font:600 26px/1 Fredoka,sans-serif;flex:none;min-width:2.2em;text-align:right}.rs.neg{color:var(--cor)}.rs.out{color:var(--sun)}
+.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.two label,.three label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.two .inp,.three .inp{width:100%;height:50px;text-align:center;font:600 22px Fredoka,sans-serif;background:var(--deep);padding:0 4px}
+.three .inp:disabled{opacity:.35}
+.outb{margin-left:auto;padding:0 14px;border:2px solid var(--sun);color:var(--sun);font-weight:800;font-size:14px;border-radius:99px}
+.outb[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+</style>
+
+<div id="tabF7" hidden>
+<header class="top"><button class="back" data-go="home">‹ Games</button><button id="newBtn" class="ghost">New game</button></header>
+<div class="ttl"><div class="fan" aria-hidden="true"><i>3</i><i>7</i><i>12</i></div><div><h1>Flip 7</h1><p id="sub" class="sub">Push your luck · first to 200</p></div></div>
+<main>
+  <p id="fEmpty" class="note">No game yet. Learn the rules below, then tap <b>Start a game</b> to add your players.</p>
+  <div id="banner" class="banner" role="status" hidden>
+    <b id="bTitle"></b><span id="bSub"></span>
+    <div id="bBtns" class="row"><button id="rematch">Rematch</button><button id="bNew">New players</button></div>
+  </div>
+  <div id="fGame" hidden>
+    <ol id="board" class="board"></ol>
+    <section class="hist">
+      <h2>Rounds</h2>
+      <p class="mut">Tap a round number to fix or delete it.</p>
+      <p id="histEmpty" class="mut" hidden>No rounds yet. Each round you score lands here.</p>
+      <div id="hist" class="scroll"></div>
+    </section>
+  </div>
+  <details id="fHow" class="how" open>
+    <summary>How to play Flip 7</summary>
+    <ol class="steps">
+      <li class="step"><div class="pic"><span class="mc" style="--c:#b0362a">12</span><span class="mc" style="--c:#8a1f6b">11</span><span class="mc" style="--c:#7a2bb0">10</span><span class="op">→</span><span class="res">200</span></div>
+        <h3>The goal: first past 200</h3><p>You play several rounds, collecting number cards for points. After the round in which someone reaches 200, the highest score wins.</p></li>
+      <li class="step"><div class="pic"><span class="cap"><span class="mc" style="--c:#a35a12">1</span>×1</span><span class="cap"><span class="mc" style="--c:#0f7d80">6</span>×6</span><span class="cap"><span class="mc" style="--c:#b0362a">12</span>×12</span></div>
+        <h3>Big numbers come up more</h3><p>Number cards run from 0 to 12, and each number has that many copies: one 1, six 6s, twelve 12s (plus a single 0). High cards score more, but they're the ones you're likely to draw twice.</p></li>
+      <li class="step"><div class="pic"><span class="mc" style="--c:#2b7a2b">5</span><span class="pill">Hit</span><span class="pill o">Stay</span></div>
+        <h3>Hit or stay</h3><p>The dealer gives everyone one card face up. Then, going round the table, each player says <b>Hit</b> to take another card, or <b>Stay</b> to keep their points and sit out the rest of the round.</p></li>
+      <li class="step"><div class="pic"><span class="mc" style="--c:#4e8a12">4</span><span class="mc" style="--c:#3f2bb0">9</span><span class="mc bad" style="--c:#4e8a12">4</span><span class="op">=</span><span class="res bad">Bust · 0</span></div>
+        <h3>Same number twice? Bust</h3><p>Draw a number you already have and you're out of the round with 0 points.</p></li>
+      <li class="step"><div class="pic"><span class="mc" style="--c:#b0362a">0</span><span class="mc" style="--c:#857a00">2</span><span class="mc" style="--c:#2b7a2b">5</span><span class="mc" style="--c:#0f7d80">6</span><span class="mc" style="--c:#2350b0">8</span><span class="mc" style="--c:#8a1f6b">11</span><span class="mc" style="--c:#b0362a">12</span><span class="res">+15</span></div>
+        <h3>Seven different numbers: Flip 7!</h3><p>Collect 7 different numbers and the round ends straight away for everyone. You get a 15-point bonus. The 0 counts as a number.</p></li>
+      <li class="step"><div class="pic"><span class="mc w f" style="--c:#c98a00">+4</span><span class="mc w f" style="--c:#c98a00">×2</span></div>
+        <h3>Bonus cards</h3><p>Plus cards add their points to your score. <b>×2</b> doubles your number cards only. Bonus cards never make you bust and don't count toward Flip 7.</p></li>
+      <li class="step"><div class="pic"><span class="mc w f" style="--c:#1f6fd6">Freeze</span><span class="mc w f" style="--c:#c2410c">Flip 3</span><span class="mc w f" style="--c:#1d8a3a">2nd chance</span></div>
+        <h3>Action cards</h3><p>Play them on any player still in the round, yourself included. <b>Freeze</b>: that player banks their points and is out. <b>Flip Three</b>: they must take the next three cards. <b>Second Chance</b>: keep it, and it cancels one duplicate so you don't bust. You can hold only one at a time.</p></li>
+      <li class="step"><div class="pic"><span class="mc dn stk">deck</span><span class="op">→</span><span class="cap"><span class="pill o">Next dealer</span>passes left</span></div>
+        <h3>End of a round</h3><p>A round ends when everyone has stayed or busted, or someone flips 7. Everyone who didn't bust scores. The used cards go to a discard pile, and the deck is only reshuffled when it runs out.</p></li>
+      <li class="step"><div class="pic"><span class="mc" style="--c:#5f8a12">3</span><span class="mc" style="--c:#2350b0">8</span><span class="mc" style="--c:#b0362a">12</span><span class="op">= 23</span><span class="op">→ ×2 = 46</span><span class="op">→ +4</span><span class="res">= 50</span></div>
+        <h3>Scoring a hand</h3><p>Add up your numbers, double them if you have ×2, then add plus cards, then 15 for a Flip 7.</p></li>
+      <li class="step"><div class="pic"><span class="pill">Score round</span></div>
+        <h3>Using this app</h3><p>After each round, tap <b>Score round</b>, then tap the cards in front of each player. The app does the maths.</p></li>
+    </ol>
+    <p class="src">From the official Flip 7 rulebook by The Op Games, in short.</p>
+  </details>
+</main>
+<div id="cta" class="cta"><button id="scoreBtn" class="prim">Start a game</button></div>
+<div id="toast" class="toast" role="status" hidden><span id="tMsg"></span><button id="undo">Undo</button></div>
+
+<style>
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
 .chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;padding:6px 14px;background:var(--felt);border:2px solid transparent;line-height:1.25;text-align:left}
 .chip span{font-size:14px;font-weight:700;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -125,12 +225,10 @@ sup.f7{font-size:13px;margin-left:3px}
 .acts{display:flex;gap:10px;margin-top:16px}
 .bustb{flex:1;border:2px solid var(--cor);color:var(--cor);font-weight:800}
 .bustb[aria-pressed=true]{background:var(--cor);color:#2a0d0a}
-.delb{width:100%;margin-top:12px;color:var(--cor);border:2px dashed rgb(255 106 91/.55);font-weight:800}
-.snav{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:16px;position:sticky;bottom:0;background:var(--deep);padding:8px 0 2px}
 </style>
 <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden>
   <div class="panel" id="sPanel">
-    <div class="sbar"><button id="cancel" class="ghost">Cancel</button><h2 id="sTitle" tabindex="-1">Round 1</h2><button id="save2" class="ghost">Save</button></div>
+    <div class="sbar"><button id="cancel" class="ghost">Cancel</button><h2 id="sTitle" tabindex="-1">Round 1</h2><button id="save2" class="ghost sv">Save</button></div>
     <div id="chips" class="chips"></div>
     <div class="who"><div><div id="pName" class="pn"></div><div id="brk" class="brk"></div></div><div id="pScore" class="big" aria-live="polite">0</div></div>
     <div class="lbl"><span>Number cards</span><span id="cnt"></span></div>
@@ -142,181 +240,157 @@ sup.f7{font-size:13px;margin-left:3px}
     <div class="snav"><button id="prev" class="ghost">Back</button><button id="next" class="prim">Next</button></div>
   </div>
 </div>
-
-<style>
-#names .nrow{display:flex;gap:8px;margin-bottom:8px}
-.inp{flex:1;height:48px;font-size:16px;background:var(--felt);border:2px solid var(--line);border-radius:12px;padding:0 12px;color:var(--txt)}
-.inp::placeholder{color:var(--mut);opacity:.8}
-.x{width:48px;flex:none;background:rgb(255 255 255/.08);font-size:22px}
-.x:disabled{opacity:.3}
-#addP{width:100%;border:2px dashed var(--line);background:none}
-.tg{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-weight:700}
-#tgt{flex:none;width:96px;text-align:center}
-.err{color:var(--cor);font-weight:700;min-height:1.5em;margin:8px 0}
-#startBtn{width:100%}
-</style>
 <div id="setup" class="sheet" role="dialog" aria-modal="true" aria-labelledby="suT" hidden>
   <div class="panel">
     <div class="sbar"><button id="suCancel" class="ghost">Cancel</button><h2 id="suT">New game</h2><span></span></div>
     <p class="mut">Who's playing? Enter names in seating order.</p>
-    <div id="names"></div>
-    <button id="addP" class="ghost">Add player</button>
+    <div id="names" class="names"></div>
+    <button id="addP" class="ghost addp">Add player</button>
     <label class="tg" for="tgt">Play to <input id="tgt" class="inp" type="number" inputmode="numeric" min="10" step="10" value="200"> points</label>
     <p id="suWarn" class="mut" hidden>Starting clears the current scores.</p>
     <p id="suErr" class="err" role="alert"></p>
-    <button id="startBtn" class="prim">Start game</button>
+    <button id="startBtn" class="prim startb">Start game</button>
   </div>
 </div>
 </div>
 
-<div id="tabDB" role="tabpanel" aria-labelledby="tDB" hidden>
-<style>
-.fan.db i:nth-child(3){color:#1d8a3a}
-#dSub{margin:4px 0 0;color:var(--mut);font-size:15px}
-#dNew{margin-left:auto;flex:none}
-#dScoreBtn{display:block;width:100%;max-width:560px;margin:auto;height:58px;font-size:21px}
-#dSave2{color:var(--sun)}
-.dhint{font-size:14px;margin:2px 0 0}
-.drow{background:var(--felt);border-radius:14px;padding:10px 12px;margin-top:10px}
-.drow .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.drow .hd b{font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rs{font:600 26px/1 Fredoka,sans-serif;flex:none}.rs.neg{color:var(--cor)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
-.two label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
-.two .inp{width:100%;height:50px;text-align:center;font:600 22px Fredoka,sans-serif;background:var(--deep)}
-.snav.one{grid-template-columns:1fr}
-#dNames .nrow{display:flex;gap:8px;margin-bottom:8px}
-#dAddP{width:100%;border:2px dashed var(--line);background:none}
-#dTgt{flex:none;width:96px;text-align:center}
-#dStart{width:100%}
-</style>
-<header class="top">
-  <div class="fan db" aria-hidden="true"><i>1</i><i>5</i><i>10</i></div>
-  <div><h1>Dutch Blitz scores</h1><p id="dSub">Round 1 · first to 200</p></div>
-  <button id="dNew" class="ghost">New game</button>
-</header>
+<div id="tabDB" hidden>
+<header class="top"><button class="back" data-go="home">‹ Games</button><button id="dNew" class="ghost">New game</button></header>
+<div class="ttl"><div class="fan db" aria-hidden="true"><i>1</i><i>5</i><i>10</i></div><div><h1>Dutch Blitz</h1><p id="dSub" class="sub">Race to empty your Blitz pile</p></div></div>
 <main>
-  <p id="dNote" class="note" hidden>This is a sample game so you can see how it works. Tap New game to start yours.</p>
+  <p id="dEmpty" class="note">No game yet. Learn the rules below, then tap <b>Start a game</b> to add your players.</p>
   <div id="dBanner" class="banner" role="status" hidden>
     <b id="dbTitle"></b><span id="dbSub"></span>
     <div id="dbBtns" class="row"><button id="dRematch">Rematch</button><button id="dbNew">New players</button></div>
   </div>
-  <ol id="dBoard" class="board"></ol>
-  <section class="hist">
-    <h2>Rounds</h2>
-    <p class="mut">+1 per card played to the centre, −2 per card left in the Blitz pile. Tap a round number to fix or delete it.</p>
-    <p id="dHistEmpty" class="mut" hidden>No rounds yet. Each round you score lands here.</p>
-    <div id="dHist" class="scroll"></div>
-  </section>
+  <div id="dGame" hidden>
+    <ol id="dBoard" class="board"></ol>
+    <section class="hist">
+      <h2>Rounds</h2>
+      <p class="mut">+1 per card played to the centre, −2 per card left in the Blitz pile. Tap a round number to fix or delete it.</p>
+      <p id="dHistEmpty" class="mut" hidden>No rounds yet. Each round you score lands here.</p>
+      <div id="dHist" class="scroll"></div>
+    </section>
+  </div>
+  <details id="dHow" class="how" open>
+    <summary>How to play Dutch Blitz</summary>
+    <ol class="steps">
+      <li class="step"><div class="pic"><span class="mc stk" style="--c:#d23b2a">4</span><span class="op">→ empty</span><span class="res">Blitz!</span></div>
+        <h3>The goal</h3><p>Get rid of your Blitz pile first, and play as many of your cards as you can into the middle. The official game is first to 75 points. This app starts at 200, and you can change that when you start a game.</p></li>
+      <li class="step"><div class="pic"><span class="mc" style="--c:#d23b2a">3</span><span class="mc" style="--c:#1f6fd6">7</span><span class="mc" style="--c:#1d8a3a">1</span><span class="mc" style="--c:#a87800">10</span></div>
+        <h3>Your own deck</h3><p>Everyone has their own 40-card deck: 1 to 10 in red, blue, green and yellow. Each deck has its own picture on the back so the cards can be sorted after a round.</p></li>
+      <li class="step"><div class="pic"><span class="cap"><span class="mc stk" style="--c:#1d8a3a">6</span>Blitz · 10</span><span class="cap"><span class="mc" style="--c:#d23b2a">9</span>Post</span><span class="cap"><span class="mc" style="--c:#1f6fd6">2</span>Post</span><span class="cap"><span class="mc" style="--c:#a87800">5</span>Post</span><span class="cap"><span class="mc dn stk"></span>Hand</span></div>
+        <h3>Set up</h3><p>Lay out a Blitz pile of 10 cards with the top card showing, and 3 Post piles of one card each, face up (5 Post piles with two players). The rest of your cards stay face down in your hand.</p></li>
+      <li class="step"><div class="pic"><span class="mc" style="--c:#d23b2a">1</span><span class="op">→</span><span class="mc" style="--c:#d23b2a">2</span><span class="op">→</span><span class="mc" style="--c:#d23b2a">3</span><span class="op">→ … 10</span></div>
+        <h3>Everyone plays at once</h3><p>There are no turns. Any 1 can start a new Dutch pile in the middle. Anyone can add the next number in the same colour, up to 10. Pick up one card at a time, and don't throw them.</p></li>
+      <li class="step"><div class="pic"><span class="mc" style="--c:#1f6fd6">1</span><span class="mc" style="--c:#1d8a3a">2</span><span class="mc" style="--c:#d23b2a">3</span><span class="op">or</span><span class="mc" style="--c:#a87800">3</span><span class="mc" style="--c:#1f6fd6">2</span><span class="mc" style="--c:#d23b2a">1</span></div>
+        <h3>Post piles go up or down</h3><p>House rule: build your own Post piles one number at a time, going up (1-2-3) or down (3-2-1), in any colour. There's no boy/girl rule. When a Post pile is used up, fill the gap with the top card of your Blitz pile.</p></li>
+      <li class="step"><div class="pic"><span class="mc dn stk"></span><span class="op">→ 3 at a time →</span><span class="mc stk" style="--c:#a87800">8</span></div>
+        <h3>Stuck? Use your Wood pile</h3><p>Count three cards off your hand and turn them over. Only the top card can be played. When your hand runs out, turn the pile over and go again, with no shuffling. If the whole table is stuck, players can move their top Wood pile card to the bottom.</p></li>
+      <li class="step"><div class="pic"><span class="pill">Blitz!</span></div>
+        <h3>Shout Blitz!</h3><p>The moment you play your last Blitz pile card, shout <b>Blitz!</b> and everyone stops.</p></li>
+      <li class="step"><div class="pic"><span class="cap"><span class="res">+18</span>in the middle</span><span class="cap"><span class="res bad">−6</span>3 left in Blitz</span><span class="op">=</span><span class="res">12</span></div>
+        <h3>Scoring</h3><p>Sort the Dutch piles back to their owners using the card backs. You get +1 for each of your cards in the middle and −2 for each card left in your Blitz pile.</p></li>
+      <li class="step"><div class="pic"><span class="pill o">Most points wins</span></div>
+        <h3>Winning</h3><p>Play rounds until someone reaches the target. If more than one player gets there in the same round, the highest score wins.</p></li>
+      <li class="step"><div class="pic"><span class="pill">Score round</span></div>
+        <h3>Using this app</h3><p>After each round, tap <b>Score round</b> and type each player's two counts. Totals update as you type.</p></li>
+    </ol>
+    <p class="src">From the official Dutch Blitz rules, in short, with your house rule for Post piles.</p>
+  </details>
 </main>
-<div id="dCta" class="cta"><button id="dScoreBtn" class="prim">Score round 1</button></div>
+<div id="dCta" class="cta"><button id="dScoreBtn" class="prim">Start a game</button></div>
 <div id="dToast" class="toast" role="status" hidden><span id="dtMsg"></span><button id="dUndo">Undo</button></div>
 
 <div id="dSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="dsTitle" hidden>
   <div class="panel" id="dsPanel">
-    <div class="sbar"><button id="dCancel" class="ghost">Cancel</button><h2 id="dsTitle" tabindex="-1">Round 1</h2><button id="dSave2" class="ghost">Save</button></div>
+    <div class="sbar"><button id="dCancel" class="ghost">Cancel</button><h2 id="dsTitle" tabindex="-1">Round 1</h2><button id="dSave2" class="ghost sv">Save</button></div>
     <p class="mut dhint">Type each player's card counts. A blank box counts as 0.</p>
     <div id="dRows"></div>
     <button id="dDel" class="delb" hidden>Delete this round</button>
     <div class="snav one"><button id="dSave" class="prim">Save round</button></div>
   </div>
 </div>
-
 <div id="dSetup" class="sheet" role="dialog" aria-modal="true" aria-labelledby="dsuT" hidden>
   <div class="panel">
     <div class="sbar"><button id="dsuCancel" class="ghost">Cancel</button><h2 id="dsuT">New game</h2><span></span></div>
     <p class="mut">Who's playing?</p>
-    <div id="dNames"></div>
-    <button id="dAddP" class="ghost">Add player</button>
+    <div id="dNames" class="names"></div>
+    <button id="dAddP" class="ghost addp">Add player</button>
     <label class="tg" for="dTgt">Play to <input id="dTgt" class="inp" type="number" inputmode="numeric" min="10" step="5" value="200"> points</label>
     <p id="dsuWarn" class="mut" hidden>Starting clears the current scores.</p>
     <p id="dsuErr" class="err" role="alert"></p>
-    <button id="dStart" class="prim">Start game</button>
+    <button id="dStart" class="prim startb">Start game</button>
   </div>
 </div>
 </div>
 
-<div id="tabUN" role="tabpanel" aria-labelledby="tUN" hidden>
-<style>
-.fan.uno i{color:#fff}.fan.uno i:nth-child(1){background:#d72a1f}.fan.uno i:nth-child(2){background:#1f63c7}.fan.uno i:nth-child(3){background:#2f9a46}
-#uSub{margin:4px 0 0;color:var(--mut);font-size:15px}
-#uNew{margin-left:auto;flex:none}
-#uScoreBtn{display:block;width:100%;max-width:560px;margin:auto;height:58px;font-size:21px}
-#uSave2{color:var(--sun)}
-.pen i{background:#ff9a8f}
-.urow .hd{align-items:center}
-.outb{margin-left:auto;padding:0 14px;border:2px solid var(--sun);color:var(--sun);font-weight:800;font-size:14px;border-radius:99px}
-.outb[aria-pressed=true]{background:var(--sun);color:var(--ink)}
-.rs{min-width:2.2em;text-align:right}.rs.out{color:var(--sun)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
-.three label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
-.three .inp{width:100%;height:50px;text-align:center;font:600 22px Fredoka,sans-serif;background:var(--deep);padding:0 4px}
-.three .inp:disabled{opacity:.35}
-#uNames .nrow{display:flex;gap:8px;margin-bottom:8px}
-#uAddP{width:100%;border:2px dashed var(--line);background:none}
-#uTgt{flex:none;width:96px;text-align:center}
-#uStart{width:100%}
-</style>
-<header class="top">
-  <div class="fan uno" aria-hidden="true"><i>5</i><i>9</i><i>+2</i></div>
-  <div><h1>Uno scores</h1><p id="uSub">Round 1 · lowest wins</p></div>
-  <button id="uNew" class="ghost">New game</button>
-</header>
+<div id="tabUN" hidden>
+<header class="top"><button class="back" data-go="home">‹ Games</button><button id="uNew" class="ghost">New game</button></header>
+<div class="ttl"><div class="fan uno" aria-hidden="true"><i>5</i><i>9</i><i>+2</i></div><div><h1>Uno Fast</h1><p id="uSub" class="sub">Lowest score wins · ends at 500</p></div></div>
 <main>
-  <p id="uNote" class="note" hidden>This is a sample game so you can see how it works. Tap New game to start yours.</p>
+  <p id="uEmpty" class="note">No game yet. Learn the rules below, then tap <b>Start a game</b> to add your players.</p>
   <div id="uBanner" class="banner" role="status" hidden>
     <b id="ubTitle"></b><span id="ubSub"></span>
     <div id="ubBtns" class="row"><button id="uRematch">Rematch</button><button id="ubNew">New players</button></div>
   </div>
-  <ol id="uBoard" class="board"></ol>
-  <section class="hist">
-    <h2>Rounds</h2>
-    <p class="mut">Players who don't go out add up the cards they're left holding: numbers at face value, action cards 20, black cards 50. Once someone reaches the target, the lowest total wins. Tap a round number to fix or delete it.</p>
-    <p id="uHistEmpty" class="mut" hidden>No rounds yet. Each round you score lands here.</p>
-    <div id="uHist" class="scroll"></div>
-  </section>
+  <div id="uGame" hidden>
+    <ol id="uBoard" class="board"></ol>
+    <section class="hist">
+      <h2>Rounds</h2>
+      <p class="mut">Tap a round number to fix or delete it.</p>
+      <p id="uHistEmpty" class="mut" hidden>No rounds yet. Each round you score lands here.</p>
+      <div id="uHist" class="scroll"></div>
+    </section>
+  </div>
+  <details id="uHow" class="how" open>
+    <summary>How to play Uno Fast</summary>
+    <ol class="steps">
+      <li class="step"><div class="pic"><span class="mc f" style="--c:#d72a1f">7</span><span class="op">→</span><span class="mc f" style="--c:#d72a1f">2</span><span class="op">→</span><span class="mc f" style="--c:#1f63c7">2</span></div>
+        <h3>Play a round</h3><p>Play Uno as usual, with the two extra rules below, until someone plays their last card. That ends the round.</p></li>
+      <li class="step"><div class="pic"><span class="cap"><span class="mc f" style="--c:#d72a1f">7</span>played</span><span class="op">→</span><span class="cap"><span class="mc f stk" style="--c:#d72a1f">7</span>you jump in</span><span class="op">→</span><span class="pill o">Next after you</span></div>
+        <h3>Same card? Jump in</h3><p>When a card is played and you hold the exact same card (same number or symbol, same colour), you can put down every copy you have, even if it isn't your turn. Play then carries on from the next player after you.</p></li>
+      <li class="step"><div class="pic"><span class="pic"><span class="mc w k">+4</span><span class="op">Player A →</span><span class="pill">next player draws 4</span></span><span class="pic"><span class="mc w k">+4</span><span class="op">Player D →</span><span class="pill">next player draws 4</span></span></div>
+        <h3>Two +4s, two people draw</h3><p>If two players who aren't sitting next to each other both put down a +4, the next player after each of them picks up 4 cards. The same goes for +2 cards.</p></li>
+      <li class="step"><div class="pic"><span class="cap"><span class="res">0</span>went out</span></div>
+        <h3>The player who went out scores 0</h3><p>Going out is the best result in a round.</p></li>
+      <li class="step"><div class="pic"><span class="cap"><span class="mc f" style="--c:#2f9a46">7</span>= 7</span><span class="cap"><span class="mc w f" style="--c:#1f63c7">Skip</span>= 20</span><span class="cap"><span class="mc w f y" style="--c:#e8b100">+2</span>= 20</span><span class="cap"><span class="mc w k">Wild</span>= 50</span></div>
+        <h3>Everyone else adds up their hand</h3><p>Number cards count their face value. Action cards (Skip, Reverse, Draw Two) are 20 each. Black cards (Wild, Wild Draw Four) are 50 each.</p></li>
+      <li class="step"><div class="pic"><span class="mc f" style="--c:#d72a1f">7</span><span class="op">+</span><span class="mc f" style="--c:#1f63c7">3</span><span class="op">+</span><span class="mc w f" style="--c:#2f9a46">Skip</span><span class="op">+</span><span class="mc w k">Wild</span><span class="op">=</span><span class="res bad">80</span></div>
+        <h3>An example hand</h3><p>7 + 3 + 20 + 50 = 80 points against you this round.</p></li>
+      <li class="step"><div class="pic"><span class="pill o">Lowest total wins</span></div>
+        <h3>Low score wins</h3><p>Points add up round after round. When anyone reaches 500, the game ends and the player with the lowest total wins.</p></li>
+      <li class="step"><div class="pic"><span class="pill">Went out</span></div>
+        <h3>Using this app</h3><p>After each round, tap <b>Went out</b> for the winner, then type each other player's number-card total, action cards and black cards.</p></li>
+    </ol>
+    <p class="src">Regular Uno with your house rules for Uno Fast.</p>
+  </details>
 </main>
-<div id="uCta" class="cta"><button id="uScoreBtn" class="prim">Score round 1</button></div>
+<div id="uCta" class="cta"><button id="uScoreBtn" class="prim">Start a game</button></div>
 <div id="uToast" class="toast" role="status" hidden><span id="utMsg"></span><button id="uUndo">Undo</button></div>
 
 <div id="uSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="usTitle" hidden>
   <div class="panel" id="usPanel">
-    <div class="sbar"><button id="uCancel" class="ghost">Cancel</button><h2 id="usTitle" tabindex="-1">Round 1</h2><button id="uSave2" class="ghost">Save</button></div>
+    <div class="sbar"><button id="uCancel" class="ghost">Cancel</button><h2 id="usTitle" tabindex="-1">Round 1</h2><button id="uSave2" class="ghost sv">Save</button></div>
     <p class="mut dhint">Tap Went out for the winner, then type what everyone else is holding. A blank box counts as 0.</p>
     <div id="uRows"></div>
     <button id="uDel" class="delb" hidden>Delete this round</button>
     <div class="snav one"><button id="uSave" class="prim">Save round</button></div>
   </div>
 </div>
-
 <div id="uSetup" class="sheet" role="dialog" aria-modal="true" aria-labelledby="usuT" hidden>
   <div class="panel">
     <div class="sbar"><button id="usuCancel" class="ghost">Cancel</button><h2 id="usuT">New game</h2><span></span></div>
     <p class="mut">Who's playing?</p>
-    <div id="uNames"></div>
-    <button id="uAddP" class="ghost">Add player</button>
+    <div id="uNames" class="names"></div>
+    <button id="uAddP" class="ghost addp">Add player</button>
     <label class="tg" for="uTgt">Game ends at <input id="uTgt" class="inp" type="number" inputmode="numeric" min="10" step="50" value="500"> points</label>
     <p id="usuWarn" class="mut" hidden>Starting clears the current scores.</p>
     <p id="usuErr" class="err" role="alert"></p>
-    <button id="uStart" class="prim">Start game</button>
+    <button id="uStart" class="prim startb">Start game</button>
   </div>
 </div>
 </div>
-
-<style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--deep);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
-.tabs .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;max-width:560px}
-.tabs button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:56px;padding:4px;font-size:13px;font-weight:800;color:var(--mut);border-radius:14px}
-.tabs [aria-selected=true]{color:var(--sun);background:rgb(255 200 61/.14)}
-.ico{position:relative;width:30px;height:24px;opacity:.75}
-.tabs [aria-selected=true] .ico{opacity:1}
-.ico i{position:absolute;top:1px;width:16px;height:22px;border-radius:3px;font:600 13px/22px Fredoka,sans-serif;font-style:normal;text-align:center;box-shadow:0 1px 0 rgb(0 0 0/.35);transform-origin:50% 120%}
-</style>
-<nav class="tabs" aria-label="Games"><div class="in" role="tablist">
-  <button role="tab" id="tF7" aria-controls="tabF7" aria-selected="true"><span class="ico" aria-hidden="true"><i style="left:7px;background:var(--card);color:#d23b2a">7</i></span>Flip 7</button>
-  <button role="tab" id="tDB" aria-controls="tabDB" aria-selected="false"><span class="ico" aria-hidden="true"><i style="left:4px;transform:rotate(-14deg);background:#d23b2a"></i><i style="left:10px;transform:rotate(12deg);background:#2f9a46"></i></span>Dutch Blitz</button>
-  <button role="tab" id="tUN" aria-controls="tabUN" aria-selected="false"><span class="ico" aria-hidden="true"><i style="left:1px;transform:rotate(-18deg);background:#d72a1f"></i><i style="left:7px;background:#e8b100"></i><i style="left:13px;transform:rotate(18deg);background:#1f63c7"></i></span>Uno</button>
-</div></nav>
 
 <script>
 {
@@ -328,29 +402,22 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const blank=()=>({n:[],m:[],x2:false,bust:false});
 // Official order: number cards, then x2 (numbers only), then + modifiers, then +15 for seven unique numbers.
 const score=e=>!e||e.bust?0:sum(e.n)*(e.x2?2:1)+sum(e.m)+(e.n.length===7?15:0);
+const ok=v=>v&&v.players&&v.rounds&&!v.sample;
 
-let S, draft={}, edit=-1, cur=0, touched=new Set(), names=[], undoFn=null, tTimer=0, delArm=false;
+let S=null, draft={}, edit=-1, cur=0, touched=new Set(), names=[], undoFn=null, tTimer=0, delArm=false;
 
-function sample(){
-  const P=['Asha','Ben','Chloe','Dev'].map(name=>({id:uid(),name}));
-  const e=(n,m=[],x2=false,bust=false)=>({n,m,x2,bust});
-  const rows=[
-    [e([3,5,8,12],[],true), e([],[],false,true), e([0,1,4,6,7,9,11]), e([2,10],[4])],
-    [e([7,11]), e([3,9,12],[10]), e([],[],false,true), e([4,5,6,8])],
-    [e([],[],false,true), e([0,2,6,10],[6],true), e([10,12]), e([3,9,11],[8])]
-  ];
-  return {target:200,sample:true,players:P,rounds:rows.map(r=>Object.fromEntries(P.map((p,i)=>[p.id,r[i]])))};
-}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(err){}}
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.players&&v.rounds)return v}catch(err){}return null}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(ok(v))return v}catch(err){}return null}
 function totals(){const t={};S.players.forEach(p=>t[p.id]=sum(S.rounds.map(r=>score(r[p.id]))));return t}
 function commit(){persist();render()}
 
 function render(){
+  const has=!!S;
+  $('fEmpty').hidden=has; $('fGame').hidden=!has; $('newBtn').hidden=!has;
+  if(!has){$('sub').textContent='Push your luck · first to 200';$('banner').hidden=true;$('cta').hidden=false;$('scoreBtn').textContent='Start a game';return}
   const t=totals(), vals=S.players.map(p=>t[p.id]), max=Math.max(...vals), n=S.rounds.length, last=S.rounds[n-1];
   const top=max>=S.target?S.players.filter(p=>t[p.id]===max):[], over=top.length===1;
   $('sub').textContent=over?`Game over after ${n} rounds`:`Round ${n+1} · first to ${S.target}`;
-  $('sampleNote').hidden=!S.sample;
   $('banner').hidden=!top.length;
   if(top.length){
     $('bTitle').textContent=over?`${top[0].name} wins!`:`Tie at ${max}`;
@@ -377,6 +444,13 @@ function drawHist(t){
   $('hist').innerHTML=`<table><thead><tr><th>Rd</th>${P.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${
     S.rounds.map((r,i)=>`<tr data-r="${i}"><th><button class="rb" data-r="${i}" aria-label="Edit round ${i+1}">${i+1}</button></th>${P.map(p=>`<td>${cell(r[p.id])}</td>`).join('')}</tr>`).join('')
   }</tbody><tfoot><tr><th>Total</th>${P.map(p=>`<td>${t[p.id]}</td>`).join('')}</tr></tfoot></table>`;
+}
+
+function status(){
+  if(!S) return '';
+  const t=totals(), n=S.rounds.length; if(!n) return `${S.players.length} players · ready for round 1`;
+  const max=Math.max(...S.players.map(p=>t[p.id])), lead=S.players.filter(p=>t[p.id]===max);
+  return max>=S.target&&lead.length===1?`Game over · ${lead[0].name} won with ${max}`:`Round ${n+1} · ${lead.map(p=>p.name).join(' & ')} ${lead.length>1?'lead':'leads'} with ${max}`;
 }
 
 function brk(e){
@@ -433,9 +507,9 @@ function toast(msg,fn){
 }
 
 function openSetup(){
-  names=S.sample?['','','']:S.players.map(p=>p.name);
-  $('tgt').value=S.target; $('suErr').textContent='';
-  $('suWarn').hidden=S.sample||!S.rounds.length;
+  names=S?S.players.map(p=>p.name):['','',''];
+  $('tgt').value=S?S.target:200; $('suErr').textContent='';
+  $('suWarn').hidden=!S||!S.rounds.length;
   drawNames(); $('setup').hidden=false; document.body.style.overflow='hidden';
   const f=$('pn0'); if(f) f.focus();
 }
@@ -445,7 +519,7 @@ function drawNames(){
 }
 
 // Events
-$('scoreBtn').onclick=()=>openRound(-1);
+$('scoreBtn').onclick=()=>S?openRound(-1):openSetup();
 $('hist').onclick=ev=>{const r=ev.target.closest('[data-r]');if(r)openRound(+r.dataset.r)};
 $('chips').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;drawSheet()};
 $('nums').onclick=ev=>{
@@ -474,7 +548,7 @@ $('del').onclick=()=>{
 $('undo').onclick=()=>{if(undoFn){undoFn();undoFn=null}$('toast').hidden=true};
 $('newBtn').onclick=openSetup;
 $('bNew').onclick=openSetup;
-$('rematch').onclick=()=>{const old=S.rounds;S.rounds=[];S.sample=false;commit();toast('Rematch started',()=>{S.rounds=old;commit()})};
+$('rematch').onclick=()=>{const old=S.rounds;S.rounds=[];commit();toast('Rematch started',()=>{S.rounds=old;commit()})};
 $('suCancel').onclick=closeSetup;
 $('names').oninput=ev=>{const m=ev.target.id.match(/^pn(\d+)$/);if(m)names[+m[1]]=ev.target.value};
 $('names').onclick=ev=>{const b=ev.target.closest('[data-x]');if(!b)return;names.splice(+b.dataset.x,1);drawNames()};
@@ -489,13 +563,13 @@ $('startBtn').onclick=()=>{
   const list=names.map(s=>s.trim()).filter(Boolean), tg=Math.round(+$('tgt').value);
   if(list.length<2){$('suErr').textContent='Add at least two players.';return}
   if(!(tg>0)){$('suErr').textContent='Set a target score above 0.';return}
-  S={target:tg,sample:false,players:list.map(name=>({id:uid(),name})),rounds:[]};
-  closeSetup(); commit(); window.scrollTo({top:0});
+  S={target:tg,players:list.map(name=>({id:uid(),name})),rounds:[]};
+  closeSetup(); commit(); $('fHow').open=false; window.scrollTo({top:0});
 };
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!$('sheet').hidden)closeSheet();else if(!$('setup').hidden)closeSetup()});
 
-function start(data){S=(data&&data.players&&data.rounds)?data:(load()||sample());render()}
-window.F7={start,get:()=>S};
+function start(data){S=ok(data)?data:load();$('fHow').open=!S;render()}
+window.F7={start,status,get:()=>S};
 }
 </script>
 
@@ -511,24 +585,22 @@ const num=v=>Math.max(0,parseInt(v,10)||0);
 const score=e=>!e?0:num(e.c)-2*num(e.b);
 const sg=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
 const tv=v=>v<0?'−'+(-v):String(v);
+const ok=v=>v&&v.players&&v.rounds&&!v.sample;
 
-let D, draft={}, edit=-1, names=[], undoFn=null, tTimer=0, delArm=false;
+let D=null, draft={}, edit=-1, names=[], undoFn=null, tTimer=0, delArm=false;
 
-function sample(){
-  const P=['Asha','Ben','Chloe','Dev'].map(name=>({id:uid(),name}));
-  const rows=[[[18,0],[12,4],[15,2],[9,6]],[[11,5],[20,0],[14,3],[16,1]],[[22,1],[10,6],[19,0],[13,3]]];
-  return {target:200,sample:true,players:P,rounds:rows.map(r=>Object.fromEntries(P.map((p,i)=>[p.id,{c:r[i][0],b:r[i][1]}])))};
-}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(err){}}
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.players&&v.rounds)return v}catch(err){}return null}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(ok(v))return v}catch(err){}return null}
 function totals(){const t={};D.players.forEach(p=>t[p.id]=sum(D.rounds.map(r=>score(r[p.id]))));return t}
 function commit(){persist();render()}
 
 function render(){
+  const has=!!D;
+  $('dEmpty').hidden=has; $('dGame').hidden=!has; $('dNew').hidden=!has;
+  if(!has){$('dSub').textContent='Race to empty your Blitz pile';$('dBanner').hidden=true;$('dCta').hidden=false;$('dScoreBtn').textContent='Start a game';return}
   const t=totals(), vals=D.players.map(p=>t[p.id]), max=Math.max(...vals), n=D.rounds.length, last=D.rounds[n-1];
   const top=max>=D.target?D.players.filter(p=>t[p.id]===max):[], over=top.length===1;
   $('dSub').textContent=over?`Game over after ${n} rounds`:`Round ${n+1} · first to ${D.target}`;
-  $('dNote').hidden=!D.sample;
   $('dBanner').hidden=!top.length;
   if(top.length){
     $('dbTitle').textContent=over?`${top[0].name} wins!`:`Tie at ${max}`;
@@ -555,6 +627,13 @@ function drawHist(t){
   $('dHist').innerHTML=`<table><thead><tr><th>Rd</th>${P.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${
     D.rounds.map((r,i)=>`<tr data-r="${i}"><th><button class="rb" data-r="${i}" aria-label="Edit round ${i+1}">${i+1}</button></th>${P.map(p=>`<td>${cell(r[p.id])}</td>`).join('')}</tr>`).join('')
   }</tbody><tfoot><tr><th>Total</th>${P.map(p=>`<td>${tv(t[p.id])}</td>`).join('')}</tr></tfoot></table>`;
+}
+
+function status(){
+  if(!D) return '';
+  const t=totals(), n=D.rounds.length; if(!n) return `${D.players.length} players · ready for round 1`;
+  const max=Math.max(...D.players.map(p=>t[p.id])), lead=D.players.filter(p=>t[p.id]===max);
+  return max>=D.target&&lead.length===1?`Game over · ${lead[0].name} won with ${max}`:`Round ${n+1} · ${lead.map(p=>p.name).join(' & ')} ${lead.length>1?'lead':'leads'} with ${tv(max)}`;
 }
 
 function openRound(i){
@@ -588,9 +667,9 @@ function toast(msg,fn){
 }
 
 function openSetup(){
-  names=D.sample?['','','']:D.players.map(p=>p.name);
-  $('dTgt').value=D.target; $('dsuErr').textContent='';
-  $('dsuWarn').hidden=D.sample||!D.rounds.length;
+  names=D?D.players.map(p=>p.name):['','',''];
+  $('dTgt').value=D?D.target:200; $('dsuErr').textContent='';
+  $('dsuWarn').hidden=!D||!D.rounds.length;
   drawNames(); $('dSetup').hidden=false; document.body.style.overflow='hidden';
   const f=$('dpn0'); if(f) f.focus();
 }
@@ -600,7 +679,7 @@ function drawNames(){
 }
 
 // Events
-$('dScoreBtn').onclick=()=>openRound(-1);
+$('dScoreBtn').onclick=()=>D?openRound(-1):openSetup();
 $('dHist').onclick=ev=>{const r=ev.target.closest('[data-r]');if(r)openRound(+r.dataset.r)};
 $('dRows').oninput=ev=>{const el=ev.target,f=el.dataset.f;if(!f)return;const k=+el.dataset.k;draft[D.players[k].id][f]=el.value;drawRs(k)};
 $('dRows').onkeydown=ev=>{
@@ -620,7 +699,7 @@ $('dDel').onclick=()=>{
 $('dUndo').onclick=()=>{if(undoFn){undoFn();undoFn=null}$('dToast').hidden=true};
 $('dNew').onclick=openSetup;
 $('dbNew').onclick=openSetup;
-$('dRematch').onclick=()=>{const old=D.rounds;D.rounds=[];D.sample=false;commit();toast('Rematch started',()=>{D.rounds=old;commit()})};
+$('dRematch').onclick=()=>{const old=D.rounds;D.rounds=[];commit();toast('Rematch started',()=>{D.rounds=old;commit()})};
 $('dsuCancel').onclick=closeSetup;
 $('dNames').oninput=ev=>{const m=ev.target.id.match(/^dpn(\d+)$/);if(m)names[+m[1]]=ev.target.value};
 $('dNames').onclick=ev=>{const b=ev.target.closest('[data-x]');if(!b)return;names.splice(+b.dataset.x,1);drawNames()};
@@ -635,13 +714,13 @@ $('dStart').onclick=()=>{
   const list=names.map(s=>s.trim()).filter(Boolean), tg=Math.round(+$('dTgt').value);
   if(list.length<2){$('dsuErr').textContent='Add at least two players.';return}
   if(!(tg>0)){$('dsuErr').textContent='Set a target score above 0.';return}
-  D={target:tg,sample:false,players:list.map(name=>({id:uid(),name})),rounds:[]};
-  closeSetup(); commit(); window.scrollTo({top:0});
+  D={target:tg,players:list.map(name=>({id:uid(),name})),rounds:[]};
+  closeSetup(); commit(); $('dHow').open=false; window.scrollTo({top:0});
 };
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!$('dSheet').hidden)closeSheet();else if(!$('dSetup').hidden)closeSetup()});
 
-function start(data){D=(data&&data.players&&data.rounds)?data:(load()||sample());render()}
-window.DB={start,get:()=>D};
+function start(data){D=ok(data)?data:load();$('dHow').open=!D;render()}
+window.DB={start,status,get:()=>D};
 }
 </script>
 
@@ -655,25 +734,22 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const num=v=>Math.max(0,parseInt(v,10)||0);
 // Players who don't go out add their own hand: numbers at face value, action cards 20, black cards 50. Lowest total wins.
 const score=e=>!e||e.out?0:num(e.n)+20*num(e.a)+50*num(e.k);
+const ok=v=>v&&v.players&&v.rounds&&!v.sample;
 
-let U, draft={}, edit=-1, names=[], undoFn=null, tTimer=0, delArm=false;
+let U=null, draft={}, edit=-1, names=[], undoFn=null, tTimer=0, delArm=false;
 
-function sample(){
-  const P=['Asha','Ben','Chloe','Dev'].map(name=>({id:uid(),name}));
-  const o=()=>({out:true,n:0,a:0,k:0}), h=(n,a=0,k=0)=>({out:false,n,a,k});
-  const rows=[[o(),h(12,1),h(25,0,1),h(7,2)],[h(18,1),o(),h(9),h(21,1,1)],[h(5),h(30,2),o(),h(14)]];
-  return {target:500,sample:true,players:P,rounds:rows.map(r=>Object.fromEntries(P.map((p,i)=>[p.id,r[i]])))};
-}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(U))}catch(err){}}
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.players&&v.rounds)return v}catch(err){}return null}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(ok(v))return v}catch(err){}return null}
 function totals(){const t={};U.players.forEach(p=>t[p.id]=sum(U.rounds.map(r=>score(r[p.id]))));return t}
 function commit(){persist();render()}
 
 function render(){
+  const has=!!U;
+  $('uEmpty').hidden=has; $('uGame').hidden=!has; $('uNew').hidden=!has;
+  if(!has){$('uSub').textContent='Lowest score wins · ends at 500';$('uBanner').hidden=true;$('uCta').hidden=false;$('uScoreBtn').textContent='Start a game';return}
   const t=totals(), vals=U.players.map(p=>t[p.id]), hi=Math.max(...vals), lo=Math.min(...vals), n=U.rounds.length, last=U.rounds[n-1];
   const top=hi>=U.target?U.players.filter(p=>t[p.id]===lo):[], over=top.length===1;
   $('uSub').textContent=over?`Game over after ${n} rounds`:`Round ${n+1} · lowest wins, ends at ${U.target}`;
-  $('uNote').hidden=!U.sample;
   $('uBanner').hidden=!top.length;
   if(top.length){
     $('ubTitle').textContent=over?`${top[0].name} wins!`:`Tie at ${lo}`;
@@ -702,10 +778,17 @@ function drawHist(t){
   }</tbody><tfoot><tr><th>Total</th>${P.map(p=>`<td>${t[p.id]}</td>`).join('')}</tr></tfoot></table>`;
 }
 
+function status(){
+  if(!U) return '';
+  const t=totals(), n=U.rounds.length; if(!n) return `${U.players.length} players · ready for round 1`;
+  const v=U.players.map(p=>t[p.id]), hi=Math.max(...v), lo=Math.min(...v), lead=U.players.filter(p=>t[p.id]===lo);
+  return hi>=U.target&&lead.length===1?`Game over · ${lead[0].name} won with ${lo}`:`Round ${n+1} · ${lead.map(p=>p.name).join(' & ')} ${lead.length>1?'lead':'leads'} with ${lo}`;
+}
+
 const inp=(k,f,label,v,dis)=>`<label>${label}<input class="inp" id="u${f}${k}" data-k="${k}" data-f="${f}" type="number" inputmode="numeric" min="0" placeholder="0" enterkeyhint="next" value="${esc(v)}"${dis}></label>`;
 function drawRows(){
   $('uRows').innerHTML=U.players.map((p,k)=>{const d=draft[p.id],dis=d.out?' disabled':'';
-    return `<div class="drow urow"><div class="hd"><b>${esc(p.name)}</b><button class="outb" data-o="${k}" aria-pressed="${d.out}">Went out</button><span class="rs" id="urs${k}">0</span></div><div class="three">`
+    return `<div class="drow"><div class="hd"><b>${esc(p.name)}</b><button class="outb" data-o="${k}" aria-pressed="${d.out}">Went out</button><span class="rs" id="urs${k}">0</span></div><div class="three">`
       +inp(k,'n','Numbers (sum)',d.n,dis)+inp(k,'a','Action ×20',d.a,dis)+inp(k,'k','Black ×50',d.k,dis)+`</div></div>`}).join('');
   U.players.forEach((p,k)=>drawRs(k));
 }
@@ -737,9 +820,9 @@ function toast(msg,fn){
 }
 
 function openSetup(){
-  names=U.sample?['','','']:U.players.map(p=>p.name);
-  $('uTgt').value=U.target; $('usuErr').textContent='';
-  $('usuWarn').hidden=U.sample||!U.rounds.length;
+  names=U?U.players.map(p=>p.name):['','',''];
+  $('uTgt').value=U?U.target:500; $('usuErr').textContent='';
+  $('usuWarn').hidden=!U||!U.rounds.length;
   drawNames(); $('uSetup').hidden=false; document.body.style.overflow='hidden';
   const f=$('upn0'); if(f) f.focus();
 }
@@ -749,7 +832,7 @@ function drawNames(){
 }
 
 // Events
-$('uScoreBtn').onclick=()=>openRound(-1);
+$('uScoreBtn').onclick=()=>U?openRound(-1):openSetup();
 $('uHist').onclick=ev=>{const r=ev.target.closest('[data-r]');if(r)openRound(+r.dataset.r)};
 $('uRows').onclick=ev=>{
   const b=ev.target.closest('[data-o]'); if(!b) return;
@@ -774,7 +857,7 @@ $('uDel').onclick=()=>{
 $('uUndo').onclick=()=>{if(undoFn){undoFn();undoFn=null}$('uToast').hidden=true};
 $('uNew').onclick=openSetup;
 $('ubNew').onclick=openSetup;
-$('uRematch').onclick=()=>{const old=U.rounds;U.rounds=[];U.sample=false;commit();toast('Rematch started',()=>{U.rounds=old;commit()})};
+$('uRematch').onclick=()=>{const old=U.rounds;U.rounds=[];commit();toast('Rematch started',()=>{U.rounds=old;commit()})};
 $('usuCancel').onclick=closeSetup;
 $('uNames').oninput=ev=>{const m=ev.target.id.match(/^upn(\d+)$/);if(m)names[+m[1]]=ev.target.value};
 $('uNames').onclick=ev=>{const b=ev.target.closest('[data-x]');if(!b)return;names.splice(+b.dataset.x,1);drawNames()};
@@ -789,32 +872,32 @@ $('uStart').onclick=()=>{
   const list=names.map(s=>s.trim()).filter(Boolean), tg=Math.round(+$('uTgt').value);
   if(list.length<2){$('usuErr').textContent='Add at least two players.';return}
   if(!(tg>0)){$('usuErr').textContent='Set a target score above 0.';return}
-  U={target:tg,sample:false,players:list.map(name=>({id:uid(),name})),rounds:[]};
-  closeSetup(); commit(); window.scrollTo({top:0});
+  U={target:tg,players:list.map(name=>({id:uid(),name})),rounds:[]};
+  closeSetup(); commit(); $('uHow').open=false; window.scrollTo({top:0});
 };
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!$('uSheet').hidden)closeSheet();else if(!$('uSetup').hidden)closeSetup()});
 
-function start(data){U=(data&&data.players&&data.rounds)?data:(load()||sample());render()}
-window.UN={start,get:()=>U};
+function start(data){U=ok(data)?data:load();$('uHow').open=!U;render()}
+window.UN={start,status,get:()=>U};
 }
 </script>
 
 <script>
 {
-const T={'flip7':['tF7','tabF7'],'dutch-blitz':['tDB','tabDB'],'uno':['tUN','tabUN']};
+const T={'flip7':['tabF7','hF7',()=>F7],'dutch-blitz':['tabDB','hDB',()=>DB],'uno':['tabUN','hUN',()=>UN]};
 const el=id=>document.getElementById(id);
-let tab='flip7';
-function show(t){
-  if(!T[t]) t='flip7';
-  tab=t;
-  for(const k in T){const on=k===t;el(T[k][0]).setAttribute('aria-selected',String(on));el(T[k][1]).hidden=!on}
-  try{localStorage.setItem('scores-tab',t)}catch(err){}
+let view='home';
+function drawHome(){for(const k in T){const s=T[k][2]().status(),e=el(T[k][1]);e.textContent=s||'No game yet';e.className=s?'on':''}}
+function show(v){
+  if(!T[v]) v='home';
+  view=v;
+  el('home').hidden=v!=='home';
+  for(const k in T) el(T[k][0]).hidden=k!==v;
+  if(v==='home') drawHome();
 }
-function go(t){show(t);window.scrollTo(0,0);if(location.hash.slice(1)!==t){try{location.hash=t}catch(err){}}}
-el('tF7').onclick=()=>go('flip7');
-el('tDB').onclick=()=>go('dutch-blitz');
-el('tUN').onclick=()=>go('uno');
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(T[h]&&h!==tab)show(h)});
+function go(v){show(v);window.scrollTo(0,0);const h=v==='home'?'games':v;if(location.hash.slice(1)!==h){try{location.hash=h}catch(err){}}}
+document.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g)go(g.dataset.go)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((T[h]?h:'home')!==view)show(h)});
 // Close the phone keypad when tapping anywhere that isn't a text box.
 const typing=()=>{const a=document.activeElement;return a&&a.tagName==='INPUT'?a:null};
 document.addEventListener('pointerdown',ev=>{if(ev.target.closest('input,button'))return;const a=typing();if(a)a.blur()},true);
@@ -825,14 +908,14 @@ document.addEventListener('click',ev=>{
 },true);
 function boot(d){
   d=d||{};
+  // One-time clean slate: wipe every saved game once per browser, then never again.
+  try{if(!localStorage.getItem('scores-reset-1')){['flip7-scores-v1','dutchblitz-scores-v1','uno-scores-v1','scores-tab'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('scores-reset-1','1');d={}}}catch(err){}
   F7.start(d.f7||(d.players?d:{}));
   DB.start(d.db||{});
   UN.start(d.un||{});
-  let saved=null; try{saved=localStorage.getItem('scores-tab')}catch(err){}
-  const h=location.hash.slice(1);
-  show(T[h]?h:(d.tab||saved||'flip7'));
+  show(location.hash.slice(1));
 }
-window.claude?.hot?.snapshot?.(()=>({f7:F7.get(),db:DB.get(),un:UN.get(),tab}));
+window.claude?.hot?.snapshot?.(()=>({f7:F7.get(),db:DB.get(),un:UN.get()}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
