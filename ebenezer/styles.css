@@ -82,6 +82,12 @@ input:focus, textarea:focus { outline: 0; border-bottom-color: var(--moss); box-
 /* home */
 .mast { padding: 3.5rem 0 1rem; }
 .mast .verse { margin-top: 1rem; }
+.mark { display: block; width: 3.4rem; margin-bottom: 1.2rem; }
+.mark-stone { fill: var(--stone); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.mark-ground { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.mark text { font: 500 32px var(--serif); fill: var(--ink); }
+.mark .amp { font: italic 400 20px var(--serif); fill: var(--moss); }
+.intro .hint { margin-top: 1rem; font-size: 1rem; }
 .stones { margin-top: 2.5rem; }
 .stone-row { display: flex; align-items: center; gap: 1.1rem; width: 100%; text-align: left; padding: 0.7rem 0; }
 .stone { width: 6.5rem; flex: none; }

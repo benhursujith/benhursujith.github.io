@@ -10,7 +10,7 @@ const LOCK_AFTER = 5 * 60 * 1000; // ask for the PIN again after 5 minutes away
 // Scripture quotations are from the ESV.
 const SECTIONS = [
   { title: 'Remember', verse: 'Till now the LORD has helped us.', ref: '1 Samuel 7:12', questions: [
-    { id: 'q1', who: 'together', text: "Where did we clearly see God's faithfulness this year?" },
+    { id: 'q1', who: 'together', text: "Where did we clearly see God's faithfulness this year?", hint: 'A day you can point to' },
     { id: 'q2', who: 'together', text: 'Which prayer was answered, and which are we still waiting on?',
       fields: [['a', 'Answered'], ['b', 'Still waiting']] },
     { id: 'q3', who: 'each', text: 'What was your high point, and your hardest moment?',
@@ -21,8 +21,10 @@ const SECTIONS = [
     { id: 'q5', who: 'each', text: 'When did you feel most loved by {other} this year?', plain: 'When I felt most loved by you' },
     { id: 'q6', who: 'each', text: "What's one thing {other} could do better for you?", plain: 'One thing you could do better for me' },
     { id: 'q7', who: 'each', text: 'What crowded out what matters most?', hint: 'God, us, rest' },
+    { id: 'q15', who: 'each', text: 'When it got hard, what did you reach for?', hint: 'Work, the phone, food, being right, God',
+      plain: 'What I reached for when it got hard' },
     { id: 'q8', who: 'each', text: 'Is anything unspoken or unforgiven that we should lay down before the new year?',
-      plain: 'Anything to lay down before the new year', skip: 'Nothing this year' },
+      plain: 'Anything to lay down before the new year', skip: 'Nothing this year', then: 'mend' },
   ]},
   { title: 'Rejoice', verse: 'The LORD has done great things for us; we are glad.', ref: 'Psalm 126:3', questions: [
     { id: 'q9', who: 'each', text: 'One word for our year', short: true },
@@ -32,12 +34,18 @@ const SECTIONS = [
   { title: 'Look ahead', verse: 'Behold, I am doing a new thing; now it springs forth, do you not perceive it?', ref: 'Isaiah 43:19', questions: [
     { id: 'q12', who: 'together', text: 'How did we do with what we promised last year?', needsPrev: true },
     { id: 'q13', who: 'together', text: 'What do we sense God inviting us into next year?' },
-    { id: 'q14', who: 'each', text: 'What will you pray for {other} next year?', plain: 'What I will pray for you', then: 'pray' },
+    { id: 'q16', who: 'together', text: 'Who will we look after next year?', hint: 'One person or one family, by name' },
+  ]},
+  { title: 'Pray', verse: 'Pour out your heart before him; God is a refuge for us.', ref: 'Psalm 62:8', questions: [
+    { id: 'q14', who: 'each', text: 'What will you pray for {other} next year?', plain: 'What I will pray for you',
+      hint: 'Their work and health, and who they are becoming', then: 'pray' },
+    { id: 'p1', who: 'each', text: 'Write your prayer', plain: 'Our prayers', done: 'Amen',
+      hint: 'Thank him. Ask him. Name things, and say it the way you talk.' },
   ]},
   { title: 'The covenant', verse: 'A threefold cord is not quickly broken.', ref: 'Ecclesiastes 4:12', questions: [
     { id: 'c_verse', who: 'together', text: 'Our verse for the year', fields: [['a', 'The words'], ['b', 'Where they are found']] },
     { id: 'c_habit', who: 'together', text: "One habit we'll keep together", hint: 'Praying together on Sunday nights, say' },
-    { id: 'c_promise', who: 'each', text: 'My promise to {other}', plain: 'My promise to you' },
+    { id: 'c_promise', who: 'each', text: 'My promise to {other}', plain: 'My promise to you', hint: 'Small enough to start in January' },
   ]},
 ];
 const ALL_Q = SECTIONS.flatMap(s => s.questions);
@@ -202,6 +210,7 @@ function buildSteps(year) {
         steps.push({ type: 'reveal', q, sec });
       }
       if (q.then === 'pray') steps.push({ type: 'pray', sec });
+      if (q.then === 'mend' && said(year, q)) steps.push({ type: 'mend', sec });
     });
   });
   steps.push({ type: 'seal', sec: SECTIONS[SECTIONS.length - 1] });
@@ -209,6 +218,11 @@ function buildSteps(year) {
 }
 
 // ---- answers ----
+// True once either of you has written something for a question you could have skipped.
+function said(year, q) {
+  const a = state.years[year] && state.years[year].answers[q.id];
+  return Array.isArray(a) && a.some(s => s && !s.skipped && complete(q, s));
+}
 function slot(y, q, person, create) {
   if (q.who === 'together') {
     if (!y.answers[q.id] && create) y.answers[q.id] = { vals: {} };
@@ -270,8 +284,15 @@ function render() {
   if (first) first.focus({ preventScroll: true });
 }
 
+const MARK = `<svg class="mark" viewBox="0 0 100 130" role="img" aria-label="C and S">
+  <path class="mark-stone" d="M19 117C12 86 13 42 29 21c11-13 32-14 43-2 16 18 18 61 11 98-21 4-44 4-64 0Z"/>
+  <path class="mark-ground" d="M4 119c5-1 10-1.5 15-2M83 117c5 0 9 1 13 2"/>
+  <text x="50" y="55" text-anchor="middle">C</text>
+  <text class="amp" x="50" y="76" text-anchor="middle">&amp;</text>
+  <text x="50" y="105" text-anchor="middle">S</text></svg>`;
+
 function masthead() {
-  return `<header class="mast"><h1>Ebenezer</h1>
+  return `<header class="mast">${MARK}<h1>Ebenezer</h1>
     <p class="verse">Till now the LORD has helped us.</p><p class="ref">1 Samuel 7:12</p></header>`;
 }
 
@@ -366,6 +387,10 @@ function flowView() {
   } else if (st.type === 'pray') {
     body = `<div class="intro"><h2>Pray for each other now</h2></div>
       <button class="btn" data-act="next">Amen</button>`;
+  } else if (st.type === 'mend') {
+    body = `<div class="intro"><h2>Talk about it now</h2>
+      <p class="small hint">If you did wrong, name it, say what it cost, and ask to be forgiven.</p></div>
+      <button class="btn" data-act="next">Go on</button>`;
   } else if (st.type === 'answer') {
     const q = st.q, s = slot(y, q, st.person, true);
     const who = st.person == null ? '' : `<p class="label who">${esc(state.names[st.person])}</p>`;
@@ -386,7 +411,7 @@ function flowView() {
     if (waiting.length) body = `<div class="intro"><h2>Waiting for ${esc(state.names[waiting[0]])}</h2></div>`;
     else body = `<h2>${esc(q.plain || q.text)}</h2>
       ${[0, 1].map(p => `<div class="said"><p class="label who">${esc(state.names[p])}</p>${answerHtml(q, slot(y, q, p))}</div>`).join('')}
-      <button class="btn" data-act="next">Next</button>`;
+      <button class="btn" data-act="next">${q.done || 'Next'}</button>`;
   } else if (st.type === 'seal') {
     body = `<p class="label">${y.year}</p>${covenantHtml(y)}
       <form class="form seal" data-form="seal">
@@ -408,10 +433,10 @@ function laidView() {
 
 function yearView() {
   const y = state.years[view.year];
-  const hasPrev = !!y.answers.q12;
-  const sections = SECTIONS.slice(0, 4).map(sec => `
+  const sections = SECTIONS.slice(0, -1).map(sec => [sec, sec.questions.filter(q => y.answers[q.id])])
+    .filter(([, qs]) => qs.length).map(([sec, qs]) => `
     <section class="read"><h2>${esc(sec.title)}</h2>
-    ${sec.questions.filter(q => !q.needsPrev || hasPrev).map(q => `
+    ${qs.map(q => `
       <h3>${esc(q.plain || q.text)}</h3>
       ${q.who === 'together' ? answerHtml(q, slot(y, q))
         : [0, 1].map(p => `<div class="said"><p class="label who">${esc(state.names[p])}</p>${answerHtml(q, slot(y, q, p))}</div>`).join('')}`).join('')}
