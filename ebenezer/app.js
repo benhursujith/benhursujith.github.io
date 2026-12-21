@@ -344,6 +344,10 @@ function homeView() {
   return `${masthead()}
     <section class="stones">${stones}</section>
     <div class="actions">${main}${open}</div>
+    <section class="love">
+      <p class="verse">Love is patient and kind; love does not envy or boast; it is not arrogant or rude. It does not insist on its own way; it is not irritable or resentful; it does not rejoice at wrongdoing, but rejoices with the truth. Love bears all things, believes all things, hopes all things, endures all things. Love never ends.</p>
+      <p class="ref">1 Corinthians 13:4–8</p>
+    </section>
     <p class="foot">
       <button class="link" data-act="pick">Another year</button>
       <button class="link" data-act="export">Save a copy</button>

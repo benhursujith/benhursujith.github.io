@@ -173,3 +173,7 @@ blockquote.verse + .ref { margin-top: 0.4rem; }
 .sync { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 0.5rem 1rem max(0.5rem, env(safe-area-inset-bottom)); background: var(--stone); color: var(--ink); font-size: 0.85rem; text-align: center; }
 .sync:empty { display: none; }
 @media print { .sync { display: none; } }
+
+/* Our wedding verse, under the main button on the home screen */
+.love { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.love .verse { font-size: 1.2rem; line-height: 1.55; }
