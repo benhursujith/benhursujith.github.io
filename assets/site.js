@@ -9,7 +9,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const MEDIA = 'assets/media/demos/';
-  const MV = '?v=6';   // bump when any recording is re-made, so browsers don't keep the old clip
+  const MV = '?v=7';   // bump when any recording is re-made, so browsers don't keep the old clip. <name>-0.jpg is its first frame
   const SVG = 'http://www.w3.org/2000/svg';
   const wide = matchMedia('(min-width: 901px)');
 
@@ -123,8 +123,6 @@
   /* ---------- Masthead, current section, pinned headings ---------- */
   const mast = $('.masthead');
   let lastY = scrollY, mastH = 0, pinH = 0, mastShown = true;
-  const navLinks = $$('.nav a[href^="#"]');
-  const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
 
   // While a chapter scrolls, a compact copy of its heading holds the top edge (sticky, so the next chapter
   // pushes it out), with the part you're reading on the right and a line for how far through you are.
@@ -185,16 +183,11 @@
     lastY = y;
     const shown = !mast?.classList.contains('is-hidden');
     if (shown !== mastShown) { mastShown = shown; setMastH(); }
-    let current = null;
-    sections.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s.id; });
-    navLinks.forEach((a) => {
-      if (a.getAttribute('href') === `#${current}`) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
     syncPins();
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { measure(); syncPins(); });
+  addEventListener('load', () => { measure(); syncPins(); });   // Safari can run this before the stylesheet arrives
   measure();
 
   /* ---------- Helpers ---------- */
@@ -393,7 +386,7 @@
       let p;
       if (d.dataset.play === 'video') {
         const v = $('video', d);
-        const load = () => { if (!v.getAttribute('src')) { const src = MEDIA + d.dataset.src; v.poster = `${src}.jpg${MV}`; v.src = `${src}.mp4${MV}`; } };
+        const load = () => { if (!v.getAttribute('src')) { const src = MEDIA + d.dataset.src; v.poster = `${src}-0.jpg${MV}`; v.src = `${src}.mp4${MV}`; } };
         // a seek to where it already is makes the browser draw the frame again (a video it suspended in a
         // background tab otherwise stays blank)
         const redraw = () => { if (v.readyState >= 1) v.currentTime = v.currentTime; };
@@ -602,6 +595,7 @@
     let kn = null, mkTimer = 0, activeMarks = [], activeMarkIdx = -1, activePlayer = null, activeMkHost = null;
     // where the envelope sits on the cover, how small the Air is inside it, the display in the lid (in the .mac's own
     // unscaled box), how far the camera goes in for the keynote to fill the window, and where My work.key's icon is
+    const navLaptop = $('.nav a[href="#laptop"]'), navKeynote = $('.nav a[href="#keynote"]');
     let envX = 0, mouth = 0, envW = 0, envH = 0, envS = 0.46, scr = null, zoomZ = 1, keyAt = null;
     let knScreen = null, knUi = [], lastU = -1;
 
@@ -717,6 +711,8 @@
 
       desk.classList.toggle('on-cover', onCover);
       desk.classList.toggle('is-desk', atDesk);
+      // the masthead marks where you are: nothing on the cover, then the laptop, then the keynote
+      for (const [a, here] of [[navLaptop, atDesk], [navKeynote, atPhone]]) if (a && (a.getAttribute('aria-current') === 'true') !== here) a.setAttribute('aria-current', String(here));
       desk.classList.toggle('is-phone', atPhone);
       desktop.inert = !atDesk;
       knEl.inert = !atPhone;
@@ -1080,7 +1076,7 @@
         }
         v.hidden = false;
         const src = MEDIA + videoName;
-        const load = () => { if (v.dataset.src !== src) { v.dataset.src = src; v.poster = `${src}.jpg${MV}`; v.src = `${src}.mp4${MV}`; } };
+        const load = () => { if (v.dataset.src !== src) { v.dataset.src = src; v.poster = `${src}-0.jpg${MV}`; v.src = `${src}.mp4${MV}`; } };
         const redraw = () => { if (v.readyState >= 1) v.currentTime = v.currentTime; };
         L = {
           el: v, load,
@@ -1766,6 +1762,9 @@
 
     syncBreakpoint();
     measure();
+    // Safari can run this before the stylesheet arrives, when the stage is as tall as everything in it: measure again
+    // whenever the stage changes size, or the cover stays broken and scrolling snaps back to it
+    new ResizeObserver(() => requestAnimationFrame(() => { if (stage.clientHeight !== H || stage.clientWidth !== stageW) measure(); })).observe(stage);
   }
   $$('[data-desk]').forEach(setupDesk);
 
