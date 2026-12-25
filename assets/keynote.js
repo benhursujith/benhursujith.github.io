@@ -9,11 +9,12 @@
   const GROUPS = [
     { id: 'borderplus', label: 'BorderPlus', when: '2026', role: 'Lead PM, AI products', mark: 'borderplus-mark.png', keys: ['carepilot', 'ask', 'learn', 'mis', 'pathways'] },
     { id: 'zenea', label: 'Zenea', when: '2026', role: 'Managed childcare at home, built at BorderPlus', mark: 'zenea-icon.png', keys: ['zenea-caregiver', 'zenea-parent'] },
+    { id: 'desk', label: 'Applications desk', when: '2026', role: 'Business development that waits for a yes', mark: null, keys: ['desk'] },
     { id: 'pixis', label: 'Pixis', when: '2020–25', role: 'Founding PM, optimisation', mark: 'pixis-mark.svg', keys: ['ads', 'pixis'] },
     { id: 'personal', label: 'Personal', when: '2026', role: 'On my own time', mark: null, keys: ['money-plan', 'trade', 'eatouts', 'gbf'] },
   ];
   // three recordings are of wide screens, and the Ads Agent is recreated at 1280 × 800; the rest are phones
-  const WIDE = new Set(['gbf-site', 'pathways', 'runway', 'ads']);
+  const WIDE = new Set(['gbf-site', 'runway', 'ads']);
   const ICON = {
     wave: '<svg viewBox="0 0 48 48"><path d="M6 24h3M12 17v14M18 11v26M24 15v18M30 8v32M36 14v20M42 24h-3"/></svg>',
     ask: '<svg viewBox="0 0 48 48"><path d="M40 23a15 15 0 0 1-22 13.3L8 39l2.8-8.6A15 15 0 1 1 40 23z"/><path d="M20 19.5a4.2 4.2 0 1 1 5.6 4c-1.2.4-1.6 1.3-1.6 2.6M24 30.5v.4"/></svg>',
@@ -83,11 +84,11 @@
       switch (s.type) {
         case 'open': return `<div class="kn-ctr"><p class="kn-mid kn-b">Three things I've been building.</p>
           <div class="kn-three">
-            <div class="kn-b"><span class="kn-ico">${ICON.wave}</span><p>A care record you can talk to</p></div>
+            <div class="kn-b"><span class="kn-ico">${ICON.wave}</span><p>Care reports a nurse can just say</p></div>
             <div class="kn-b"><span class="kn-ico">${ICON.ask}</span><p>Answers for nurses, in German and English</p></div>
-            <div class="kn-b"><span class="kn-ico">${ICON.globe}</span><p>Work abroad, worked out in a chat</p></div>
+            <div class="kn-b"><span class="kn-ico">${ICON.globe}</span><p>Jobs abroad, and how to get there</p></div>
           </div></div>`;
-        case 'idea': return `<div class="kn-ctr"><p class="kn-sub kn-b kn-lead">The outcome I keep delivering:</p><p class="kn-big kn-b">Giving people their <span class="kn-brush">hours back</span>.</p></div>`;
+        case 'idea': return `<div class="kn-ctr"><p class="kn-sub kn-b kn-lead">I build AI products.</p><p class="kn-big kn-b">These days, most of them are for <span class="kn-brush">nurses</span>.</p></div>`;
         case 'chapter': return `<div class="kn-ctr"><img class="kn-mark kn-b${g.mark ? '' : ' kn-mark--me'}" src="${brand(g.mark || 'sujith.jpg')}" alt=""><p class="kn-big kn-b">${esc(g.label)}</p><p class="kn-sub kn-b">${esc(g.when)} · ${esc(g.role)}</p></div>`;
         case 'demo': {
           const name = demoName(it, narrow);

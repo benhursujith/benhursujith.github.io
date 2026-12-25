@@ -1,445 +1,152 @@
 <!doctype html>
-<html lang="en" class="is-home">
+<html lang="en" class="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sujith Benhur</title>
-<meta name="description" content="Sujith Benhur builds AI products that give people their hours back. Lead Product Manager, AI Products at BorderPlus; previously founding PM of optimisation at Pixis.">
+<meta name="description" content="Sujith Benhur builds AI products, most of them for nurses. He leads AI products at BorderPlus in Mumbai and was the founding product manager of the ad optimisation engine at Pixis.">
 <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1A1915" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Sujith Benhur">
-<meta property="og:description" content="I build AI that gives people their hours back.">
+<meta property="og:description" content="I build AI products, and these days most of them are for nurses.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F4D3A'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23F4F1EA'%3ES%3C/text%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=DM+Sans:opsz,wght@9..40,400..600&family=Grand+Hotel&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=58">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=DM+Sans:opsz,wght@9..40,400..600&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=59">
+<link rel="stylesheet" href="assets/home.css?v=1">
 </head>
 <body>
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
-  </defs>
-</svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="masthead">
   <a class="mark" href="#top">Sujith Benhur</a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#laptop" data-desk-open>Laptop</a>
-    <a href="#keynote" data-desk-phone>Keynote</a>
+  <nav class="nav nav-article" aria-label="Site">
+    <a href="#work">Work</a>
+    <a href="#writing">Writing</a>
+    <a class="wide-only" href="laptop.html">Laptop</a>
     <a href="mailto:sujithbenhur@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/sujithbenhur" target="_blank" rel="noopener">LinkedIn</a>
   </nav>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
-
-<nav class="menu" id="menu" aria-label="Sections">
-  <a href="#laptop" data-desk-open>Laptop</a>
-  <a href="#keynote" data-desk-phone>Keynote</a>
-  <a href="mailto:sujithbenhur@gmail.com">Email</a>
-  <a href="https://www.linkedin.com/in/sujithbenhur" target="_blank" rel="noopener">LinkedIn</a>
-</nav>
 
 <main id="main">
 
-<!-- ============ Landing: open my laptop, then my phone ============ -->
-<section class="desk on-cover" id="top" data-desk aria-label="Sujith's laptop and keynote">
-  <div class="desk-stage">
+<!-- One phone stays beside the words on wide screens and plays whichever product is being read (assets/home.js).
+     On phones each product carries its own recording. data-clip: files in assets/media/demos, played in order. -->
+<div class="reel wrap" id="top" data-reel>
+  <div class="reel-words">
 
-    <div class="desk-me">
-      <p class="me-hello"><span class="me-hello-w">Hello,</span> <span class="me-blank"><label class="me-name"><span class="visually-hidden">Your name</span><input type="text" size="1" data-visitor placeholder="you" maxlength="22" autocomplete="given-name" spellcheck="false" enterkeyhint="go"><span class="me-name-sizer" aria-hidden="true" data-visitor-sizer>you</span></label><span>.</span></span></p>
-      <h1 class="me-title" data-write>I'm Sujith. I build AI products.</h1>
-      <p class="me-sub">The kind that give people their <span class="brush">hours back</span>.</p>
-      <p class="me-role">Lead Product Manager for AI at BorderPlus, in Mumbai. <span class="me-years">Five years taking products from first spec to scale.</span></p>
-      <ul class="me-domains" aria-label="Domains"><li>Healthcare &amp; workforce migration</li><li>AdTech &amp; MarTech</li><li>Agents &amp; developer tooling</li></ul>
-      <button class="me-open" type="button" data-desk-open>
-        <span class="only-wide"><span data-visitor-cta>Open my laptop</span> <span aria-hidden="true">→</span></span>
-        <span class="only-narrow">Swipe up to open <span aria-hidden="true">↑</span></span>
-      </button>
-    </div>
+    <header class="hello" data-clip="carepilot">
+      <img class="hello-face" src="assets/brand/sujith.jpg" width="480" height="480" alt="Sujith, smiling, in a green jumper">
+      <h1><span>I'm Sujith. I build </span><span>AI products, and these days </span><span>most of them are for nurses.</span></h1>
+      <p>I lead AI products at BorderPlus in Mumbai, with a team of 13. Before that I was the founding product manager of the ad optimisation engine at Pixis.</p>
+    </header>
 
-    <div class="mac" data-mac>
-      <div class="mac-shadow" aria-hidden="true"></div>
-      <div class="mac-body" data-mac-body>
-        <div class="mac-lid" data-mac-lid>
-          <i class="mac-ledge mac-ledge--l" aria-hidden="true"></i><i class="mac-ledge mac-ledge--r" aria-hidden="true"></i><i class="mac-ledge mac-ledge--t" aria-hidden="true"></i>
-          <div class="mac-face">
-            <div class="mac-cam" aria-hidden="true"><b></b><i></i></div>
-            <span class="mac-label" aria-hidden="true">MacBook Air</span>
-            <div class="mac-screen" data-mac-screen>
-              <div class="desktop" data-desktop role="region" aria-label="Sujith's MacBook desktop">
-                <div class="dt-bar">
-                  <span class="dt-menus">
-                    <svg class="dt-apple" viewBox="0 0 170 200" aria-hidden="true"><path d="M150.4 172.1c-8.3 12.3-17.1 24.4-30.6 24.6-13.4.3-17.7-7.9-33-7.9s-20.1 7.6-32.7 8.2c-13.1.5-23.1-13.3-31.5-25.5C5.4 146.6-7.6 101.6 9.8 71.4c8.6-15 24-24.5 40.8-24.8 12.8-.2 24.9 8.6 32.7 8.6 7.8 0 22.5-10.7 37.9-9.1 6.5.3 24.6 2.6 36.2 19.7-.9.6-21.6 12.6-21.4 37.7.3 30 26.3 40 26.6 40.1-.3.7-4.2 14.2-13.7 28.5zM104.1 32.6c7.1-8.6 11.9-20.6 10.6-32.6-10.2.4-22.6 6.8-30 15.4-6.6 7.6-12.4 19.8-10.8 31.5 11.4.9 23.1-5.8 30.2-14.3z"/></svg>
-                    <b class="dt-front" data-dt-front>Finder</b>
-                    <span class="dt-menu">File</span><span class="dt-menu">Edit</span><span class="dt-menu">View</span><span class="dt-menu dt-menu--x">Go</span><span class="dt-menu dt-menu--x">Window</span><span class="dt-menu dt-menu--x">Help</span>
-                  </span>
-                  <span class="dt-status">
-                    <svg class="dt-si" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.6c2.2 0 4.2.9 5.7 2.3l1.3-1.3A9.9 9.9 0 0 0 8 .8 9.9 9.9 0 0 0 1 3.6l1.3 1.3A8.1 8.1 0 0 1 8 2.6Zm0 3.6c1.2 0 2.3.5 3.1 1.3l1.3-1.3A6.2 6.2 0 0 0 8 4.4c-1.7 0-3.3.7-4.4 1.8l1.3 1.3c.8-.8 1.9-1.3 3.1-1.3Zm0 3.6c-.5 0-1 .2-1.3.6L8 11.7l1.3-1.3a1.9 1.9 0 0 0-1.3-.6Z"/></svg>
-                    <svg class="dt-si dt-batt" viewBox="0 0 27 12" aria-hidden="true"><rect x=".5" y=".5" width="23" height="11" rx="2" fill="none" stroke="currentColor"/><rect x="2" y="2" width="15" height="8" rx="1"/><path d="M25 4v4a2 2 0 0 0 0-4Z"/></svg>
-                    <span class="dt-clock" data-clock>Mumbai</span>
-                    <svg class="dt-si dt-spot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
-                  </span>
-                </div>
-                <div class="dt-workspace">
-                  <aside class="dt-sticky" aria-label="How to use the desktop">
-                    <p class="dt-sticky-hi" data-visitor-hi hidden></p>
-                    <p>Click an app in the Dock to open it.</p>
-                    <p>Drag a file out to read it.</p>
-                    <p>Or open My work.key, and sit back.</p>
-                  </aside>
+    <section id="work" aria-label="Work">
 
-                  <ul class="dt-files" aria-label="Files">
-                    <li class="dt-hd" aria-hidden="true">
-                      <span class="dt-ficon dt-ficon--hd"><i></i></span>
-                      <span class="dt-fname">Macintosh HD</span>
-                    </li>
-                    <li class="dt-file-stack">
-                      <button class="dt-stack" type="button" data-fan aria-expanded="false" aria-label="Writing: 6 articles on how I work with AI">
-                        <span class="dt-sheet" style="--si:2"></span>
-                        <span class="dt-sheet" style="--si:1"></span>
-                        <span class="dt-sheet" style="--si:0"><span class="dt-sheet-k" data-fan-k></span><span class="dt-sheet-t" data-fan-t></span></span>
-                      </button>
-                      <span class="dt-fname">Writing</span>
-                    </li>
-                    <li>
-                      <button class="dt-file" type="button" data-open="kit" data-slide-file>
-                        <span class="dt-ficon dt-ficon--doc dt-ficon--zip"><b>ZIP</b></span>
-                        <span class="dt-fname">agent-files.zip</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="dt-file" type="button" data-open="pixis" data-slide-file>
-                        <span class="dt-ficon dt-ficon--folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3.5M6 4h11l-2.5 4L17 12H6"/></svg></span>
-                        <span class="dt-fname">My journey</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="dt-file" type="button" data-open="hi" data-slide-file>
-                        <span class="dt-ficon dt-ficon--doc dt-ficon--txt"><b>TXT</b></span>
-                        <span class="dt-fname">say-hi.txt</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="dt-file dt-key-btn" type="button" data-desk-phone aria-label="Play my work as a keynote">
-                        <span class="dt-ficon dt-ficon--doc dt-ficon--key" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="k-top" d="M4.5 7.2h15l-1.3 2.3H5.8z"/><path class="k-post" d="M10 9.5h4l-.6 8.6h-2.8z"/><path class="k-foot" d="M7.6 18.1h8.8l.6 1.6H7z"/></svg></span>
-                        <span class="dt-fname">My work.key</span>
-                      </button>
-                    </li>
-                  </ul>
+    <article class="job" data-clip="carepilot" data-name="CarePilot">
+      <h2>CarePilot writes the care report after a nurse talks it through.</h2>
+      <p>Writing up a shift used to take each nurse two and a half hours. In the three German care homes that use it, it takes 30 minutes.</p>
+      <p class="fine">Speech-to-text, and a documentation model fine-tuned on more than 10,000 annotated reports.</p>
+    </article>
 
-                  <nav class="dt-dock" aria-label="Dock">
-                    <ul class="dt-apps">
-                      <li>
-                        <button class="dt-app" type="button" data-open="ads">
-                          <span class="dt-icon dt-icon--tile"><img src="assets/brand/pixis-mark.svg" alt="" width="56" height="56"></span>
-                          <span class="dt-name">Ads Agent</span>
-                        </button>
-                      </li>
-                      <li>
-                        <button class="dt-app" type="button" data-open="pathways">
-                          <span class="dt-icon dt-icon--pw" aria-hidden="true"><b>p<i>_</i></b></span>
-                          <span class="dt-name">Pathways</span>
-                        </button>
-                      </li>
-                      <li>
-                        <button class="dt-app" type="button" data-open="money-plan">
-                          <span class="dt-icon dt-icon--rw" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="rw-base" d="M3 18.5h18"/><path class="rw-line" d="M3.5 15.5 8 12.6l3.6 2.2 4.4-5.6 4.5-3.2"/><circle cx="20.5" cy="6" r="1.6"/></svg></span>
-                          <span class="dt-name">Runway</span>
-                        </button>
-                      </li>
-                      <li>
-                        <button class="dt-app" type="button" data-open="gbf">
-                          <span class="dt-icon dt-icon--tile"><img src="assets/brand/gbf-icon.png" alt="" width="56" height="56"></span>
-                          <span class="dt-name">gbf-blr.com</span>
-                        </button>
-                      </li>
-                      <li class="dt-dock-sep" aria-hidden="true"></li>
-                      <li>
-                        <button class="dt-app" type="button" data-open="toss">
-                          <span class="dt-icon dt-icon--toss" data-toss-icon aria-hidden="true"></span>
-                          <span class="dt-name">Crumple</span>
-                        </button>
-                      </li>
-                      <li class="dt-trash" aria-hidden="true"><span class="dt-icon dt-icon--trash"></span></li>
-                    </ul>
-                  </nav>
-                  <button class="dt-deskfan" type="button" data-deskfan aria-label="Crumple: a paper-toss game"><span class="dt-name">Crumple</span></button>
-                </div>
-                <div class="dt-fan" data-fan-panel role="dialog" aria-label="Writing" hidden><div class="dt-fan-in"><p class="dt-fan-h">Writing</p><ul class="dt-fan-list"></ul></div></div>
-                <div class="dt-wins" data-dt-wins data-lenis-prevent></div>
-              </div>
-              <div class="mac-glow" aria-hidden="true">
-                <div class="mg-bar"><span><svg class="mg-apple" viewBox="0 0 170 200" aria-hidden="true"><path d="M150.4 172.1c-8.3 12.3-17.1 24.4-30.6 24.6-13.4.3-17.7-7.9-33-7.9s-20.1 7.6-32.7 8.2c-13.1.5-23.1-13.3-31.5-25.5C5.4 146.6-7.6 101.6 9.8 71.4c8.6-15 24-24.5 40.8-24.8 12.8-.2 24.9 8.6 32.7 8.6 7.8 0 22.5-10.7 37.9-9.1 6.5.3 24.6 2.6 36.2 19.7-.9.6-21.6 12.6-21.4 37.7.3 30 26.3 40 26.6 40.1-.3.7-4.2 14.2-13.7 28.5zM104.1 32.6c7.1-8.6 11.9-20.6 10.6-32.6-10.2.4-22.6 6.8-30 15.4-6.6 7.6-12.4 19.8-10.8 31.5 11.4.9 23.1-5.8 30.2-14.3z"/></svg> Finder</span><span></span></div>
-                <div class="mg-files"><i></i><i></i><i></i><i></i></div>
-                <div class="mg-apps"><i></i><i></i><i></i><i></i></div>
-              </div>
-              <div class="mac-sheen" aria-hidden="true"></div>
-              <div class="mac-dark" data-mac-dark aria-hidden="true"></div>
-            </div>
-          </div>
-          <div class="mac-back" aria-hidden="true"><svg class="mac-emblem" viewBox="0 0 170 200" aria-hidden="true"><path d="M150.4 172.1c-8.3 12.3-17.1 24.4-30.6 24.6-13.4.3-17.7-7.9-33-7.9s-20.1 7.6-32.7 8.2c-13.1.5-23.1-13.3-31.5-25.5C5.4 146.6-7.6 101.6 9.8 71.4c8.6-15 24-24.5 40.8-24.8 12.8-.2 24.9 8.6 32.7 8.6 7.8 0 22.5-10.7 37.9-9.1 6.5.3 24.6 2.6 36.2 19.7-.9.6-21.6 12.6-21.4 37.7.3 30 26.3 40 26.6 40.1-.3.7-4.2 14.2-13.7 28.5zM104.1 32.6c7.1-8.6 11.9-20.6 10.6-32.6-10.2.4-22.6 6.8-30 15.4-6.6 7.6-12.4 19.8-10.8 31.5 11.4.9 23.1-5.8 30.2-14.3z"/></svg></div>
-        </div>
-        <div class="mac-hinge" aria-hidden="true"></div>
-        <i class="mac-side mac-side--l" aria-hidden="true"></i><i class="mac-side mac-side--r" aria-hidden="true"></i><i class="mac-rear" aria-hidden="true"></i>
-        <div class="mac-deck" aria-hidden="true"><div class="mac-keys"></div><div class="mac-pad"></div></div>
-        <div class="mac-front" aria-hidden="true"><div class="mac-notch"></div><i class="mac-sleep"></i></div>
-      </div>
-    </div>
+    <article class="job" data-clip="nurseplus-ask" data-name="Ask">
+      <h2>Ask is where nurses go with a question, in German or in English.</h2>
+      <p>It has answered more than 18,800 of them for 3,700 nurses, about care, the language and paperwork. Tap a German word and it tells you what it means.</p>
+      <p class="fine">Retrieval with sources, and a small local model that sorts what people ask about.</p>
+    </article>
 
-    <div class="m-screen" data-m-screen></div>
+    <article class="job" data-clip="nurseplus-home" data-name="Learn">
+      <h2>Learn teaches the German a nurse needs at work.</h2>
+      <p>Nurses have spent more than 7,000 hours in it. The episodes are short, and some are about life outside work, like opening a bank account.</p>
+      <p class="fine">Roleplay episodes, daily goals and reminders, all run from a CMS.</p>
+    </article>
 
-    <!-- the Air arrives in an interoffice envelope, the way it came out of one at its 2008 launch: the string unwinds,
-         the flap opens and the Air comes out and opens. Later My work.key plays from its screen (assets/keynote.js). -->
-    <div class="env env--back" data-env-back aria-hidden="true"></div>
-    <div class="env env--front" data-env aria-hidden="true">
-      <i class="env-holes"></i>
-      <div class="env-grid"><p><span>To</span><span>From</span></p><p><span data-env-to>you</span><span>Sujith</span></p><p></p><p></p><p></p></div>
-      <i class="env-btn env-btn--body"></i>
-      <svg class="env-string" viewBox="0 0 100 62"><path class="env-tail" pathLength="1" d="M50 19.2C51 23 55.6 25 55 31.2S57.4 39.4 60.6 42"/><path class="env-wound" data-env-wound pathLength="1" d="M50 19.2C53.5 16.5 53.4 12.2 53.1 9.9S47.2 6.2 46.9 9.9 53.4 16 53.1 19.2 47.2 22.9 46.9 19.2 53.4 13 53.1 9.9 47.2 6.6 46.9 9.9 50 15 50.6 17.4"/></svg>
-      <i class="env-flap" data-env-flap><i class="env-btn"></i></i>
-    </div>
-    <div class="kn" data-kn id="keynote" role="region" aria-label="My work, as a keynote">
-      <button class="kn-back only-narrow" type="button" data-desk-laptop>← Laptop</button>
-    </div>
+    <article class="job job-chart" data-clip="nurseplus-home" data-same>
+      <h2>More than 6,800 nurses have joined since March.</h2>
+      <div class="chart" data-chart role="img" aria-label="Nurses on the app, week by week: about 100 in early March 2026, more than 6,800 by the end of November."></div>
+      <p class="fine">I set up the analytics as well: six pipelines from Firebase and BigQuery that fill the weekly report.</p>
+    </article>
 
-    <p class="mk" data-mk aria-hidden="true">
-      <i class="mk-dot"></i>
-      <span></span>
-    </p>
+    <article class="job" data-clip="zenea-caregiver zenea-parent" data-name="Zenea">
+      <h2>At Zenea, the caregiver talks for a minute and the parents can read about the day.</h2>
+      <p>Zenea places trained caregivers with families. She has one app, the parents have the other, and I work on both.</p>
+      <p class="fine">React Native and Expo. This is the latest prototype, with an invented family.</p>
+    </article>
 
-    <div class="desk-nav">
-      <button class="desk-step desk-step--laptop" type="button" data-desk-laptop><span aria-hidden="true">←</span> My laptop</button>
-      <button class="desk-step desk-step--phone" type="button" data-desk-phone>Play the keynote <span aria-hidden="true">→</span></button>
-    </div>
+    <article class="job" data-clip="pathways-phone" data-name="Pathways">
+      <h2>Pathways finds nurses a job abroad and shows them how to get there.</h2>
+      <p>Every job comes with its visa route. Add a résumé and it tells you what's missing for that job. It's live at <a href="https://pathways.borderplus.co" target="_blank" rel="noopener">pathways.borderplus.co</a>.</p>
+      <p class="fine">Shown with an invented nurse and her résumé.</p>
+    </article>
 
-    <div class="desk-data" hidden>
-      <article class="note" data-key="carepilot" data-chapter="borderplus" data-video="carepilot" data-title="CarePilot · BorderPlus" data-tags="Speech-to-text|Fine-tuned documentation model|Annotation tool|Evaluation framework|SGB XI rules" data-facts="Live care homes: 3|Annotated reports: 10,000+">
-        <p class="note-kick">BorderPlus · CarePilot</p>
-        <h2 class="note-title">Care records, talked through.</h2>
-        <p class="note-stat"><span class="marker">2.5 h → 30 min</span></p><p class="note-lab">of documentation per nurse, per shift</p>
-        <ol class="note-marks" hidden><li data-at="0.3" data-y="22">every report gets a quality score</li><li data-at="1" data-y="50">pick the kind of report</li><li data-at="3.4" data-y="74">then just talk it through</li><li data-at="6.9" data-y="44">check what it heard</li><li data-at="9.2" data-y="62">the model writes it up</li><li data-at="11" data-y="34">in the report's own structure</li><li data-at="12.3" data-y="70">gaps get asked before saving</li></ol>
-      </article>
-      <article class="note" data-key="ask" data-chapter="borderplus" data-video="nurseplus-ask" data-title="Ask · BorderPlus" data-tags="RAG|Chat engine|German and English answers|Local SLM tagging (Phi-3 on Ollama)" data-facts="Came back to ask again: 700+">
-        <p class="note-kick">BorderPlus · Ask</p>
-        <h2 class="note-title">Answers for nurses, in German and English.</h2>
-        <p class="note-stat"><span class="marker">16,500+</span></p><p class="note-lab">questions answered, for 3,400+ nurses</p>
-        <ol class="note-marks" hidden><li data-at="0.3" data-y="32">ask in German or English</li><li data-at="3.8" data-y="40">an answer in a line, with sources</li><li data-at="5.2" data-y="58">→ straight into the lesson</li><li data-at="7.3" data-y="42">the same answer, in English</li><li data-at="10.3" data-y="64">tap a word for its card</li><li data-at="14.4" data-y="72">save it to a word list</li></ol>
-      </article>
-      <article class="note" data-key="learn" data-chapter="borderplus" data-video="nurseplus-home" data-title="Learn · BorderPlus" data-tags="Roleplay episodes from a CMS|Streaks and daily goals|Push campaigns (FCM)|Firebase analytics" data-facts="Per nurse who used the app: ~1 h">
-        <p class="note-kick">BorderPlus · Learn</p>
-        <h2 class="note-title">German for the job, in short episodes.</h2>
-        <p class="note-stat"><span class="marker">5,100+ hours</span></p><p class="note-lab">of learning delivered</p>
-        <ol class="note-marks" hidden><li data-at="0.3" data-y="27">pathways of short episodes</li><li data-at="1.3" data-y="55">roleplays, with recurring characters</li><li data-at="3.7" data-y="40">switch to the integration pathway</li><li data-at="6.7" data-y="58">life admin too: a bank account</li><li data-at="8.7" data-y="57">unit checks along the way</li><li data-at="9.9" data-y="72">then a home, and recognition</li></ol>
-      </article>
-      <article class="note" data-key="mis" data-chapter="borderplus" data-card="mis" data-title="Weekly MIS · BorderPlus" data-tags="Firebase|BigQuery|Six pipelines, set up from scratch" data-facts="Come back to the app: 30%+|Questions answered by Ask: 16,500+">
-        <p class="note-kick">BorderPlus · analytics</p>
-        <h2 class="note-title">Product analytics, set up from scratch.</h2>
-        <p class="note-stat"><span class="marker">5,900+ nurses</span></p><p class="note-lab">on the app, from about 100 in March</p>
-      </article>
-      <article class="note" data-key="zenea-caregiver" data-chapter="borderplus" data-video="zenea-caregiver" data-title="Zenea Caregiver · BorderPlus" data-tags="React Native|Expo|HTML prototypes">
-        <p class="note-kick">BorderPlus · Zenea</p>
-        <h2 class="note-title">The reliability of an institution, at home.</h2>
-        <p class="note-stat"><span class="marker">Caregiver app</span></p><p class="note-lab">a trained nurse, with a team behind her</p>
-        <ol class="note-marks" hidden><li data-at="0.3" data-y="40">a qualified nurse, checked and trained</li><li data-at="2.2" data-y="60">learning planned for the child's age</li><li data-at="6.3" data-y="36">a team behind her, and backup ready</li></ol>
-      </article>
-      <article class="note" data-key="zenea-parent" data-chapter="borderplus" data-video="zenea-parent" data-title="Zenea Parent · BorderPlus" data-tags="React Native|Expo|WHO growth standards">
-        <p class="note-kick">BorderPlus · Zenea</p>
-        <h2 class="note-title">Care you can see, as it happens.</h2>
-        <p class="note-stat"><span class="marker">Parent app</span></p><p class="note-lab">every meal, every nap, every first</p>
-        <ol class="note-marks" hidden><li data-at="0.3" data-y="28">every meal, every nap, every first</li><li data-at="9.2" data-y="34">AI insights, as your child grows</li></ol>
-      </article>
-      <article class="note" data-key="pathways" data-chapter="borderplus" data-video="pathways" data-wide data-title="Pathways · BorderPlus">
-        <p class="note-kick">BorderPlus · Pathways</p>
-        <h2 class="note-title">Work abroad, worked out in a chat.</h2>
-        <p class="note-stat"><span class="marker">6 countries</span></p><p class="note-lab">ranked by open roles, each with its visa route</p>
-        <ol class="note-marks" hidden><li data-at="0.8" data-y="80">say what you do</li><li data-at="4.2" data-y="80">it asks where, and what kind of role</li><li data-at="12.2" data-y="80">the chat drives the screen</li><li data-at="15.4" data-y="80">every job says why it fits, and if a visa is likely</li></ol>
-      </article>
-      <article class="note" data-key="ads" data-chapter="pixis" data-html="ads" data-m-html="ads-phone" data-title="Ads Agent · Pixis" data-tags="MCP|Tool calling|Optimisation models (regression, deep learning)|Meta and Google Ads" data-honest="Recreated with invented campaigns.">
-        <p class="note-kick">Pixis · Ads Agent</p>
-        <h2 class="note-title">Ad budgets you can talk to.</h2>
-        <p class="note-stat"><span class="marker">1–2 h → 10–15 min</span></p><p class="note-lab">to answer a marketer's question</p>
-        <ol class="note-marks" hidden><li data-at="0.4" data-y="82">ask the ad account</li><li data-at="2.9" data-y="40">the models are its tools</li><li data-at="4.6" data-y="56">an answer, with the numbers</li><li data-at="6.6" data-y="74">then act on it</li><li data-at="8.9" data-y="70">done, and it checks back tomorrow</li></ol>
-      </article>
-      <article class="note" data-key="pixis" data-chapter="pixis" data-card="pixis" data-title="My journey · 2020–2026" data-facts="Marketing automation, to 300+ brands: 10×|Marketers interviewed: 70+">
-        <p class="note-kick">Pixis · optimisation engine</p>
-        <h2 class="note-title">Founding PM of the optimisation engine.</h2>
-        <p class="note-stat"><span class="marker">5–15% less ad spend</span></p><p class="note-lab">for clients, across 300+ brands</p>
-      </article>
-      <article class="note" data-key="trade" data-chapter="personal" data-html="trade" data-title="Trading loop · Personal" data-tags="Python|ccxt|SQLite|Telegram bot|Cron|Backtesting" data-facts="Strategies backtested: 4|Automated tests: 39" data-honest="Recreated with invented figures.">
-        <p class="note-kick">Personal · investing</p>
-        <h2 class="note-title">It proposes trades, and waits for my yes.</h2>
-        <p class="note-stat"><span class="marker">2 of 4</span></p><p class="note-lab">strategies passed backtests; now on paper</p>
-        <ol class="note-marks" hidden><li data-at="0.4" data-y="30">every trade starts as a proposal</li><li data-at="3.0" data-y="52">nothing moves without my yes</li><li data-at="4.0" data-y="60">paper fill, stop is live</li><li data-at="7.2" data-y="64">it reports in</li><li data-at="10.9" data-y="74">a phone can halt it; only the laptop restarts it</li></ol>
-      </article>
-      <article class="note" data-key="eatouts" data-chapter="personal" data-video="eatouts-mumbai" data-title="Eatouts Mumbai · Personal" data-tags="Next.js|SQLite|Claude API|Reddit and Google reviews">
-        <p class="note-kick">Personal · food</p>
-        <h2 class="note-title">What to order at Mumbai's favourite tables.</h2>
-        <p class="note-stat"><span class="marker">50 restaurants</span></p><p class="note-lab">Google reviews and Reddit threads, read for me</p>
-        <ol class="note-marks" hidden><li data-at="0.3" data-y="30">50 of Mumbai's most-reviewed</li><li data-at="3.3" data-y="40">filter by area, meal and mood</li><li data-at="7.2" data-y="44">what to order, course by course</li><li data-at="10.2" data-y="62">what Reddit raves about</li></ol>
-      </article>
-      <article class="note" data-key="money-plan" data-chapter="personal" data-video="runway" data-wide data-title="Runway · Personal" data-tags="Single-file web app|Day-by-day cash forecast|Browser storage" data-honest="Shown with sample figures.">
-        <p class="note-kick">Personal · money</p>
-        <h2 class="note-title">Where the money runs short, and the fix.</h2>
-        <p class="note-stat"><span class="marker">12 months</span></p><p class="note-lab">of cash, forecast day by day, with a one-click fix for any month that runs short</p>
-        <ol class="note-marks" hidden><li data-at="0.4" data-y="80">the whole year, in one line</li><li data-at="4.2" data-y="80">a month that runs short</li><li data-at="8" data-y="80">open it: every bill, expected and actual</li><li data-at="12.6" data-y="80">move one payment, and every month ends above zero</li></ol>
-      </article>
-      <article class="note" data-key="gbf" data-chapter="personal" data-video="gbf-site" data-m-video="gbf-site-phone" data-title="gbf-blr.com · Church" data-tags="Next.js|Tailwind|YouTube Data API|Vercel">
-        <p class="note-kick">Personal · church</p>
-        <h2 class="note-title">My church's website.</h2>
-        <p class="note-stat"><span class="marker">gbf-blr.com</span></p><p class="note-lab">Grace Bible Fellowship, Bangalore</p>
-        <ol class="note-marks" hidden><li data-at="0.4" data-m-at="0.4" data-y="80">service times, up front</li><li data-at="5.4" data-m-at="6.4" data-y="80">who we are, and what we teach</li><li data-at="8.2" data-m-at="10" data-y="80">the latest sermon, from YouTube</li></ol>
-      </article>
-      <article class="note" data-key="ai" data-chapter="ai" data-card="ai" data-title="AI harness · How I work" data-facts="Rule files, layered by folder: 30|Words of notes: 900,000">
-        <p class="note-kick">How I work with AI</p>
-        <h2 class="note-title">One folder, 23 projects.</h2>
-        <p class="note-stat" hidden><span class="marker">23 projects</span></p><p class="note-lab" hidden>in one folder that Claude Code works in</p>
-      </article>
-      <article class="note" data-key="kit" data-chapter="writing" data-card="kit" data-title="agent-files.zip · Starter kit">
-        <p class="note-kick">Writing · Starter kit</p>
-        <h2 class="note-title">agent-files.zip</h2>
-      </article>
-      <article class="note" data-key="hi" data-chapter="hi" data-card="hi" data-title="say-hi.txt">
-        <p class="note-kick">Say hi</p>
-        <h2 class="note-title">Let's talk.</h2>
-      </article>
-      <article class="note" data-key="toss" data-chapter="hi" data-title="Crumple"></article>
-      <article class="note" data-key="writing" data-chapter="writing" data-title="Writing"></article>
-      <article class="note" data-key="writing-context" data-chapter="writing" data-article="writing/context.html" data-short="One file to resume any project" data-dek="An index file, a paste-in briefing, an append-only log, and a two-minute ritual at each end of a session. A session starts on a few thousand tokens, not the whole history." data-title="One file to resume any project · 7 min"></article>
-      <article class="note" data-key="writing-instruction-files" data-chapter="writing" data-article="writing/instruction-files.html" data-short="Instruction files for agents" data-dek="Rules files layered by folder, where the nearest file wins. What goes in them, what stays out, why each rule carries its reason, and when a rule becomes a hook." data-title="How I write instruction files for AI agents · 7 min"></article>
-      <article class="note" data-key="writing-memory" data-chapter="writing" data-article="writing/memory.html" data-short="Memory that outlives the chat" data-dek="The kinds of memory an agent needs, where each one lives, how mistakes become rules, and why a good memory forgets on purpose." data-title="Memory that outlives the chat · 6 min"></article>
-      <article class="note" data-key="writing-decisions" data-chapter="writing" data-article="writing/decisions.html" data-short="Closed decisions" data-dek="A one-line record for each settled question: the decision, why, when, and what would reopen it. Where they live, how they rotate out, and what a good one looks like." data-title="Closed decisions, so models stop reopening them · 6 min"></article>
-      <article class="note" data-key="writing-markdown-dos-donts" data-chapter="writing" data-article="writing/markdown-dos-donts.html" data-short="Markdown agents read well" data-dek="Fixed shapes, one fact per line, real dates, no duplicated facts, short files, the reason next to each rule, and no secrets. Plus why every word in an always-loaded file is paid for on every turn." data-title="Writing markdown that agents read well · 7 min"></article>
-      <article class="note" data-key="writing-analytics" data-chapter="writing" data-article="writing/analytics.html" data-short="Weekly analytics, no raw data" data-dek="Metric definitions written down, counts computed locally by a script, a model that only sees the aggregates and writes the story, and checks before the numbers ship." data-title="Weekly analytics with an agent, without handing it the data · 6 min"></article>
+    <article class="job" data-clip="desk-phone" data-name="applications desk">
+      <h2>My applications desk does the legwork of business development, then asks me.</h2>
+      <p>It reads job ads, matches each one to a candidate, prepares the application, follows up and sorts the replies. Nothing goes out until I've said yes.</p>
+      <p class="fine">Python and Claude. A recreation with invented names and hospitals.</p>
+    </article>
 
-      <template data-tpl="mis">
-        <div class="win-pad win-mis is-on">
-          <div class="wm-head">
-            <div>
-              <p class="card-k">NursePlus · weekly MIS</p>
-              <p class="wm-big"><span class="marker on">5,900+</span></p>
-              <p class="card-l">nurses on the app, from about 100 in March</p>
-            </div>
-            <div class="wm-sparks">
-              <div class="wm-row"><p><b>16,500+</b><span>questions answered by Ask</span></p><div class="card-spark" data-sketch-spark="ask"></div></div>
-              <div class="wm-row"><p><b>5,100+</b><span>hours of learning delivered</span></p><div class="card-spark" data-sketch-spark="learn"></div></div>
-            </div>
-          </div>
-          <div class="wm-chart" data-sketch="nurses" aria-hidden="true"></div>
-          <p class="card-foot">Six pipelines from Firebase and BigQuery. Running totals, March to October 2026, rounded down.</p>
-        </div>
-      </template>
+    <article class="job" data-clip="ads-phone" data-name="Ads Agent">
+      <h2>With the Ads Agent at Pixis, marketers could just ask their ad account.</h2>
+      <p>It used our optimisation models as its tools, so it answered with numbers and could move the budget too. Work that took one to two hours came down to 10 to 15 minutes.</p>
+      <p class="fine">MCP and tool calling, on Meta and Google Ads. A recreation with invented campaigns.</p>
+    </article>
 
-      <template data-tpl="kit">
-        <div class="win-pad win-kit">
-          <div class="wk-top">
-            <div>
-              <p class="card-k">Starter kit · 13 files</p>
-              <h3 class="wk-h">agent-files/</h3>
-            </div>
-            <a class="wk-dl" href="kit/agent-files.zip" download>Download the zip, 9 KB</a>
-          </div>
-          <ul class="wk-tree" aria-label="Files in agent-files.zip">
-            <li><a href="kit/agent-files/README.md" download>README.md</a><span>how the pieces fit together</span></li>
-            <li><a href="kit/agent-files/AGENTS.md" download>AGENTS.md</a><span>root rules every project inherits</span></li>
-            <li><a href="kit/agent-files/CLAUDE.md" download>CLAUDE.md</a><span>one-line @AGENTS.md shim</span></li>
-            <li><a href="kit/agent-files/.claude/settings.json" download>.claude/settings.json</a><span>permissions and hooks</span></li>
-            <li><a href="kit/agent-files/.claude/commands/session-start.md" download>.claude/commands/session-start.md</a><span>/session-start ritual</span></li>
-            <li><a href="kit/agent-files/.claude/commands/session-end.md" download>.claude/commands/session-end.md</a><span>/session-end ritual</span></li>
-            <li><a href="kit/agent-files/.claude/hooks/no-long-numbers.py" download>.claude/hooks/no-long-numbers.py</a><span>blocks long digit runs in summaries</span></li>
-            <li class="wk-dir"><span>project-template/</span><span>copy to start a project</span></li>
-            <li class="wk-sub"><a href="kit/agent-files/project-template/_index.md" download>_index.md</a><span>state, next 3, closed decisions</span></li>
-            <li class="wk-sub"><a href="kit/agent-files/project-template/PASTE-ME.md" download>PASTE-ME.md</a><span>self-contained chat briefing</span></li>
-            <li class="wk-sub"><a href="kit/agent-files/project-template/LOG.md" download>LOG.md</a><span>append-only dated log</span></li>
-            <li class="wk-sub"><a href="kit/agent-files/project-template/TASKS.md" download>TASKS.md</a><span>open tasks</span></li>
-            <li class="wk-sub"><a href="kit/agent-files/project-template/AGENTS.md" download>AGENTS.md</a><span>stack, commands, guardrails</span></li>
-            <li class="wk-sub"><a href="kit/agent-files/project-template/CLAUDE.md" download>CLAUDE.md</a><span>@AGENTS.md</span></li>
-          </ul>
-        </div>
-      </template>
+    </section>
+  </div>
 
-      <template data-tpl="ai">
-        <div class="win-pad win-ai">
-          <dl class="hx-stats">
-      <div><dt>projects in one folder</dt><dd>23</dd></div>
-      <div><dt>rule files, layered by folder</dt><dd>30</dd></div>
-      <div><dt>words of notes, roughly</dt><dd>900,000</dd></div>
-      <div><dt>words read to start a session</dt><dd>2,500</dd></div>
-    </dl>
-          <figure class="hx-tree" aria-label="The folder, trimmed">
-      <ul>
-        <li><span class="hx-path">Sujith's AI harness/</span></li>
-        <li><span class="hx-path">├── AGENTS.md</span><span class="hx-say">the floor: every project inherits it</span></li>
-        <li><span class="hx-path">├── work/</span><span class="hx-say">8 projects</span></li>
-        <li><span class="hx-path">│&nbsp;&nbsp;&nbsp;└── nurseplus/</span></li>
-        <li><span class="hx-path">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── BorderPlus Design System/</span><span class="hx-say">a skill: tokens, 60 components, a lint rule</span></li>
-        <li><span class="hx-path">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── shared_utils/</span><span class="hx-say">brand files, md → docx, html → pdf</span></li>
-        <li><span class="hx-path">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── fable-skills/</span><span class="hx-say">six habits for cheaper models</span></li>
-        <li><span class="hx-path">├── personal/</span><span class="hx-say">6 projects</span></li>
-        <li><span class="hx-path">├── church/</span><span class="hx-say">3 projects</span></li>
-        <li><span class="hx-path">├── external/</span><span class="hx-say">5 projects, this site among them</span></li>
-        <li><span class="hx-path">├── infra/automations/</span><span class="hx-say">bill scripts, an inbox agent</span></li>
-        <li><span class="hx-path">└── _templates/</span><span class="hx-say">a new project is one copy</span></li>
-      </ul>
-      <figcaption>The folder, trimmed to what this section is about.</figcaption>
-    </figure>
-        </div>
-      </template>
+  <div class="reel-side">
+    <button class="phone1" type="button" data-phone aria-label="Pause the recording">
+      <span class="phone1-screen"></span>
+      <i class="phone1-island" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>
 
-      <template data-tpl="pixis">
-        <div class="win-pad win-pixis">
-          <ol class="career" aria-label="My journey">
-    <li>
-      <p class="career-when">Since Nov 2025</p>
-      <p class="career-co">BorderPlus</p>
-      <h3 class="career-role">Lead Product Manager, AI Products</h3>
-      <p class="career-big">13</p>
-      <p class="career-what">engineers, designers and data scientists. CarePilot, Ask, Learn and Pathways.</p>
-    </li>
-    <li>
-      <p class="career-when">2024 to 2025</p>
-      <p class="career-co">Pixis</p>
-      <h3 class="career-role">Senior AI Product Manager</h3>
-      <p class="career-big">10×</p>
-      <p class="career-what">marketing automation, to 300+ brands. Opened Amazon Ads through prototypes.</p>
-    </li>
-    <li>
-      <p class="career-when">2022 to 2024</p>
-      <p class="career-co">Pixis</p>
-      <h3 class="career-role">Founding PM, optimisation</h3>
-      <p class="career-big">5–15%</p>
-      <p class="career-what">less ad spend for clients, and 50–60% more done by each marketer.</p>
-    </li>
-    <li>
-      <p class="career-when">2020 to 2022</p>
-      <p class="career-co">Pixis</p>
-      <h3 class="career-role">Associate Product Manager</h3>
-      <p class="career-big">70+</p>
-      <p class="career-what">marketers interviewed, turned into the product roadmap.</p>
-    </li>
-  </ol>
-        </div>
-      </template>
-
-      <template data-tpl="hi">
-        <div class="win-txt"><p data-txt-hi>Hi,</p>
-<p>Are you solving an interesting problem with AI,
-and think I could be of help?
-Let's talk.</p>
-<p><a href="mailto:sujithbenhur@gmail.com">sujithbenhur@gmail.com</a>
-<a href="https://www.linkedin.com/in/sujithbenhur" target="_blank" rel="noopener">linkedin.com/in/sujithbenhur</a></p>
-<p>Sujith
-Mumbai</p></div>
-      </template>
-    </div>
-
+<section class="side wrap" aria-labelledby="side-h">
+  <h2 id="side-h">Outside work</h2>
+  <div class="side-row">
+    <article data-clip="trade-phone" data-name="trading bot"><h3>A trading bot that asks before it buys</h3></article>
+    <article data-clip="eatouts-mumbai" data-name="Eatouts"><h3>What to order at 50 Mumbai restaurants</h3></article>
+    <article class="is-wide" data-clip="runway" data-name="Runway"><h3>Runway, a planner that finds the month your money runs short. <a href="runway/">Try it with sample numbers</a></h3></article>
+    <article data-clip="gbf-site-phone" data-name="church website"><h3>My church's website, <a href="https://www.gbf-blr.com" target="_blank" rel="noopener">gbf-blr.com</a></h3></article>
   </div>
 </section>
 
+<section class="pens wrap" id="writing" aria-labelledby="pens-h">
+  <div class="pens-say">
+    <h2 id="pens-h">I share one folder with Claude Code, and about 30 projects live in it.</h2>
+    <p>I wrote down how it's set up. The <a href="kit/agent-files.zip" download>starter kit</a> has the files, if you'd like to try it yourself.</p>
+  </div>
+  <ul class="pens-list">
+    <li><a href="writing/context.html">One file to resume any project</a></li>
+    <li><a href="writing/instruction-files.html">How I write instruction files for AI agents</a></li>
+    <li><a href="writing/memory.html">Memory that outlives the chat</a></li>
+    <li><a href="writing/decisions.html">Closed decisions, so models stop reopening them</a></li>
+    <li><a href="writing/markdown-dos-donts.html">Writing markdown that agents read well</a></li>
+    <li><a href="writing/analytics.html">Weekly analytics with an agent, without handing it the data</a></li>
+  </ul>
+</section>
 
+<section class="past wrap" aria-labelledby="past-h">
+  <h2 id="past-h">Where I've worked</h2>
+  <ol>
+    <li><span class="past-when">Since November 2025</span><h3>BorderPlus, Lead Product Manager for AI</h3><p>Took three products from an idea to people using them.</p></li>
+    <li><span class="past-when">2024 to 2025</span><h3>Pixis, Senior AI Product Manager</h3><p>Took marketing automation to more than 300 brands, and opened up Amazon Ads.</p></li>
+    <li><span class="past-when">2022 to 2024</span><h3>Pixis, founding product manager for optimisation</h3><p>Clients spent 5 to 15% less on their ads.</p></li>
+    <li><span class="past-when">2020 to 2021</span><h3>Pixis, Associate Product Manager</h3><p>Interviewed more than 70 marketers to work out what we should build.</p></li>
+  </ol>
+</section>
+
+<section class="bye wrap" id="contact" aria-labelledby="bye-h">
+  <div>
+    <h2 id="bye-h">If you're working on something I could help with, write to me.</h2>
+    <p class="bye-links"><a href="mailto:sujithbenhur@gmail.com">sujithbenhur@gmail.com</a> <a href="https://www.linkedin.com/in/sujithbenhur" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+  <a class="bye-mac wide-only" href="laptop.html"><img src="assets/media/laptop.jpg" width="1200" height="738" alt="" loading="lazy"><span>There's a 2008 MacBook Air on this site too. Have a look inside.</span></a>
+</section>
 
 </main>
 
@@ -447,10 +154,7 @@ Mumbai</p></div>
   <button type="button" data-theme-toggle>Switch to dark</button>
 </footer>
 
-<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
-<script src="assets/mac-gl.js?v=2" defer></script>
-<script src="assets/toss.js?v=3" defer></script>
-<script src="assets/keynote.js?v=4" defer></script>
-<script src="assets/site.js?v=47" defer></script>
+<script src="assets/mis.js?v=1" defer></script>
+<script src="assets/home.js?v=1" defer></script>
 </body>
 </html>

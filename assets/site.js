@@ -9,7 +9,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const MEDIA = 'assets/media/demos/';
-  const MV = '?v=3';   // bump when any recording is re-made, so browsers don't keep the old clip
+  const MV = '?v=5';   // bump when any recording is re-made, so browsers don't keep the old clip
   const SVG = 'http://www.w3.org/2000/svg';
   const wide = matchMedia('(min-width: 901px)');
 
@@ -430,14 +430,10 @@
   }
   $$('.row').forEach(setupRow);
 
-  /* ---------- MIS: rounded running totals from the weekly MIS, March to October 2026 ---------- */
-  const misStart = new Date(2026, 2, 2);
-  const weeks = Array.from({ length: 34 }, (_, i) => new Date(misStart.getTime() + i * 7 * 864e5));
-  const series = {
-    nurses: [100, 210, 340, 440, 520, 600, 730, 850, 1060, 1380, 1810, 2080, 2300, 2680, 2920, 3170, 3400, 3540, 3730, 3860, 4060, 4160, 4390, 4510, 4630, 4730, 4830, 4950, 5190, 5310, 5450, 5660, 5810, 5930],
-    ask: [0, 0, 0, 0, 0, 0, 10, 280, 720, 1240, 1960, 2870, 3780, 4590, 5330, 6330, 7200, 7780, 8580, 9230, 10210, 10650, 11140, 11680, 11990, 12380, 12730, 13050, 13660, 14210, 14820, 15520, 16070, 16570],
-    learn: [2320, 2840, 3380, 4240, 5410, 6950, 9140, 10820, 12810, 14840, 17320, 20050, 22980, 27430, 31350, 34980, 37920, 40180, 41770, 42860, 43930, 44610, 45690, 47400, 48910, 50390, 52010, 53050, 54290, 55340, 56260, 57640, 59160, 61970],
-  };
+  /* ---------- MIS: rounded running totals from the weekly MIS (assets/mis.js; the articles don't load it) ---------- */
+  const series = window.MIS || { start: [2026, 2, 2], nurses: [], ask: [], learn: [] };
+  const misStart = new Date(...series.start);
+  const weeks = series.nurses.map((_, i) => new Date(misStart.getTime() + i * 7 * 864e5));
   const num = (n) => n.toLocaleString('en-IN');
   const EPISODE_MIN = 5;   // learning hours count each completed episode as five minutes
   const month = (d) => d.toLocaleDateString('en-GB', { month: 'short' });
@@ -1255,8 +1251,11 @@
 
     /* ---------- Window Manager (Desktop Apps & Files) ---------- */
 
+    // apps recorded on a phone open in a phone-shaped window, not full screen
+    const PHONE_WIN = new Set(['pathways', 'desk']);
     function winSizeFor(key) {
-      if (key === 'ads' || key === 'money-plan' || key === 'gbf' || key === 'pathways') return { w: 0.64, aspect: 1.6 };
+      if (key === 'ads' || key === 'money-plan' || key === 'gbf') return { w: 0.64, aspect: 1.6 };
+      if (PHONE_WIN.has(key)) return { h: 0.96, phone: 720 / 1466 };
       if (key === 'mis' || key === 'ai') return { w: 0.64, h: 0.72 };
       if (key === 'writing') return { w: 0.8, h: 0.86 };
       if (key === 'kit') return { w: 0.48, h: 0.66 };
@@ -1266,6 +1265,7 @@
     }
 
     function populateWinBody(key, note, body) {
+      if (PHONE_WIN.has(key) && wide.matches) return makePlayer(note, body, false);
       if (note?.dataset.video || note?.dataset.html) {
         const introEl = document.createElement('div');
         introEl.className = 'intro intro--pop';
@@ -1333,8 +1333,8 @@
         w.box = { left: 0, top: 0, width: hostW, height: hostH };
       } else {
         const spec = winSizeFor(w.key);
-        const winW = Math.round(hostW * spec.w);
         const barH = 34;
+        const winW = Math.round(spec.phone ? (hostH * spec.h - barH) * spec.phone : hostW * spec.w);
         const winH = spec.aspect ? Math.min(hostH - 20, Math.round(winW / spec.aspect) + barH) : Math.round(hostH * spec.h);
         const off = (w.cascade % 4 - 1) * 16;
         const left = Math.round(clamp((hostW - winW) * 0.5 + off, 10, Math.max(10, hostW - winW - 10)));
@@ -1458,7 +1458,7 @@
       const note = notesByKey[key];
       const titleText = note?.dataset.title || key;
       const el = document.createElement('div');
-      el.className = 'win is-front is-max';
+      el.className = `win is-front is-max${PHONE_WIN.has(key) ? ' is-phoneapp' : ''}`;
       el.setAttribute('role', 'dialog');
       el.setAttribute('aria-label', titleText);
 
@@ -1474,7 +1474,7 @@
 
       const body = $('.win-body', el);
       const player = populateWinBody(key, note, body);
-      const w = { key, note, el, body, player, fromEl, cascade: cascadeIdx++, maximized: true, theater: false, t: 0, raf: 0, started: false, running: false };
+      const w = { key, note, el, body, player, fromEl, cascade: cascadeIdx++, maximized: !(wide.matches && PHONE_WIN.has(key)), theater: false, t: 0, raf: 0, started: false, running: false };
       wins.push(w);
       syncWinControls(w);
       measureWinGeom(w);
