@@ -9,7 +9,7 @@
   const GROUPS = [
     { id: 'borderplus', label: 'BorderPlus', when: '2026', role: 'Lead PM, AI products', mark: 'borderplus-mark.png', keys: ['carepilot', 'ask', 'learn', 'mis', 'pathways'] },
     { id: 'zenea', label: 'Zenea', when: '2026', role: 'Managed childcare at home, built at BorderPlus', mark: 'zenea-icon.png', keys: ['zenea-caregiver', 'zenea-parent'] },
-    { id: 'desk', label: 'Applications desk', when: '2026', role: 'Business development that waits for a yes', mark: null, keys: ['desk'] },
+    { id: 'desk', label: 'Business development', when: '2026', role: 'From the job ad to the interview', mark: null, keys: ['desk'] },
     { id: 'pixis', label: 'Pixis', when: '2020–25', role: 'Founding PM, optimisation', mark: 'pixis-mark.svg', keys: ['ads', 'pixis'] },
     { id: 'personal', label: 'Personal', when: '2026', role: 'On my own time', mark: null, keys: ['money-plan', 'trade', 'eatouts', 'gbf'] },
   ];
@@ -18,6 +18,7 @@
   const ICON = {
     wave: '<svg viewBox="0 0 48 48"><path d="M6 24h3M12 17v14M18 11v26M24 15v18M30 8v32M36 14v20M42 24h-3"/></svg>',
     ask: '<svg viewBox="0 0 48 48"><path d="M40 23a15 15 0 0 1-22 13.3L8 39l2.8-8.6A15 15 0 1 1 40 23z"/><path d="M20 19.5a4.2 4.2 0 1 1 5.6 4c-1.2.4-1.6 1.3-1.6 2.6M24 30.5v.4"/></svg>',
+    mail: '<svg viewBox="0 0 48 48"><rect x="8" y="13" width="32" height="23" rx="3"/><path d="m9.5 15.5 14.5 11 14.5-11"/></svg>',
     globe: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c-4.6 4.2-6.8 9.2-6.8 15s2.2 10.8 6.8 15c4.6-4.2 6.8-9.2 6.8-15S28.6 13.2 24 9z"/></svg>',
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -84,11 +85,11 @@
       switch (s.type) {
         case 'open': return `<div class="kn-ctr"><p class="kn-mid kn-b">Three things I've been building.</p>
           <div class="kn-three">
-            <div class="kn-b"><span class="kn-ico">${ICON.wave}</span><p>Care reports a nurse can just say</p></div>
-            <div class="kn-b"><span class="kn-ico">${ICON.ask}</span><p>Answers for nurses, in German and English</p></div>
-            <div class="kn-b"><span class="kn-ico">${ICON.globe}</span><p>Jobs abroad, and how to get there</p></div>
+            <div class="kn-b"><span class="kn-ico">${ICON.mail}</span><p>Business development, automated</p></div>
+            <div class="kn-b"><span class="kn-ico">${ICON.wave}</span><p>Apps for nurses</p></div>
+            <div class="kn-b"><span class="kn-ico">${ICON.globe}</span><p>A job search for care and the trades</p></div>
           </div></div>`;
-        case 'idea': return `<div class="kn-ctr"><p class="kn-sub kn-b kn-lead">I build AI products.</p><p class="kn-big kn-b">These days, most of them are for <span class="kn-brush">nurses</span>.</p></div>`;
+        case 'idea': return `<div class="kn-ctr"><p class="kn-sub kn-b kn-lead">I build AI products for</p><p class="kn-big kn-b">healthcare and <span class="kn-brush">hiring</span>.</p></div>`;
         case 'chapter': return `<div class="kn-ctr"><img class="kn-mark kn-b${g.mark ? '' : ' kn-mark--me'}" src="${brand(g.mark || 'sujith.jpg')}" alt=""><p class="kn-big kn-b">${esc(g.label)}</p><p class="kn-sub kn-b">${esc(g.when)} · ${esc(g.role)}</p></div>`;
         case 'demo': {
           const name = demoName(it, narrow);

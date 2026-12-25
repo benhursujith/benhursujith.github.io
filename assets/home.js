@@ -1,7 +1,7 @@
 /* The home page: the phone that follows the words, the recordings on small screens, the growth line, the theme. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const MEDIA = 'assets/media/demos/', V = '?v=5';               // bump V after re-making a recording
+  const MEDIA = 'assets/media/demos/', V = '?v=6';               // bump V after re-making a recording
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = matchMedia('(min-width: 901px)');
 
@@ -63,7 +63,7 @@
   const show = (el) => {
     if (!el.dataset.clip || el.dataset.clip === now) return;
     now = el.dataset.clip;
-    main.load(now.split(' '), el.dataset.name || 'CarePilot');
+    main.load(now.split(' '), el.dataset.name || 'Learn');
   };
   const reel = $('[data-reel]');
   const middle = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && wide.matches) show(e.target); }), { rootMargin: '-50% 0px -50% 0px' });

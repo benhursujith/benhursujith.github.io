@@ -17,8 +17,16 @@ html.home { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
 .job { min-height: 86svh; display: flex; flex-direction: column; justify-content: center; padding-block: 40px; }
 .job h2 { font-size: clamp(2rem, 3.05vw, 2.9rem); line-height: 1.12; max-width: 16em; }
-.job p { margin-top: 20px; max-width: 34em; font-size: 1.175rem; line-height: 1.58; }
+.job p { margin-top: 24px; max-width: 34em; font-size: 1.175rem; line-height: 1.58; }
 .job .fine { margin-top: 16px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+
+/* what each product did, right under its name */
+.figs { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-auto-flow: column; justify-content: start; gap: clamp(22px, 3.2vw, 56px); }
+.figs li { max-width: 11.5em; font-size: 1.05rem; line-height: 1.4; color: var(--ink-2); }
+.figs b { display: block; margin-bottom: 4px; font: 500 clamp(2rem, 2.6vw, 2.5rem)/1.1 var(--display); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; font-variant-numeric: lining-nums; }
+.figs span { display: block; text-wrap: balance; }
+.figs s { margin-right: .3em; font-size: .62em; letter-spacing: -.01em; color: var(--ink-2); text-decoration-thickness: 1.5px; }
+.figs li:has(s) { max-width: none; }
 
 .reel-side { position: sticky; top: 64px; height: calc(100svh - 64px); display: grid; place-items: center; }
 .phone1 {
@@ -103,6 +111,9 @@ html.home { scroll-behavior: smooth; scroll-padding-top: 88px; }
   .job p { margin-top: 14px; font-size: 1.075rem; }
   .job .fine { margin-top: 12px; font-size: .95rem; }
   .job .shot { display: block; width: min(74vw, 300px); margin: 30px auto 0; }
+  .figs { margin-top: 22px; gap: 20px; }
+  .figs li { max-width: 8em; font-size: .95rem; line-height: 1.35; }
+  .figs b { font-size: clamp(1.5rem, 7vw, 1.75rem); }
   .chart { margin-top: 26px; }
 
   .side-row { margin: 28px calc(var(--gutter) * -1) 0; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; gap: 20px; }

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sujith Benhur</title>
-<meta name="description" content="Sujith Benhur builds AI products, most of them for nurses. He leads AI products at BorderPlus in Mumbai and was the founding product manager of the ad optimisation engine at Pixis.">
+<meta name="description" content="Sujith Benhur builds AI products for healthcare and hiring. He leads AI products at BorderPlus in Mumbai and was the founding product manager of the ad optimisation engine at Pixis.">
 <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1A1915" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Sujith Benhur">
-<meta property="og:description" content="I build AI products, and these days most of them are for nurses.">
+<meta property="og:description" content="I build AI products for healthcare and hiring.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F4D3A'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23F4F1EA'%3ES%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=DM+Sans:opsz,wght@9..40,400..600&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=59">
-<link rel="stylesheet" href="assets/home.css?v=1">
+<link rel="stylesheet" href="assets/home.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,59 +38,91 @@
 <div class="reel wrap" id="top" data-reel>
   <div class="reel-words">
 
-    <header class="hello" data-clip="carepilot">
+    <header class="hello" data-clip="desk-phone" data-name="BD automation">
       <img class="hello-face" src="assets/brand/sujith.jpg" width="480" height="480" alt="Sujith, smiling, in a green jumper">
-      <h1><span>I'm Sujith. I build </span><span>AI products, and these days </span><span>most of them are for nurses.</span></h1>
-      <p>I lead AI products at BorderPlus in Mumbai, with a team of 13. Before that I was the founding product manager of the ad optimisation engine at Pixis.</p>
+      <h1><span>I'm Sujith. I build </span><span>AI products for </span><span>healthcare and hiring.</span></h1>
+      <p>Right now that's apps for nurses, a job search for people in care and the trades, and a system that handles business development. I lead a team of 13 at BorderPlus in Mumbai. Before that I was the founding product manager of the ad optimisation engine at Pixis.</p>
     </header>
 
     <section id="work" aria-label="Work">
 
+    <article class="job" data-clip="desk-phone" data-name="BD automation">
+      <h2>I automated business development, from the job ad to the interview.</h2>
+      <ul class="figs">
+        <li><b>2,900+</b> <span>applications in seven weeks</span></li>
+        <li><b>1 in 5</b> <span>answered by a person</span></li>
+        <li><b>14</b> <span>interviews or offers</span></li>
+      </ul>
+      <p>It reads new job ads every working day, matches a candidate to each, writes the application, follows up and sorts the replies. Nothing goes out until I say yes.</p>
+      <p class="fine">Python and Claude. The recording uses invented names and numbers.</p>
+    </article>
+
     <article class="job" data-clip="carepilot" data-name="CarePilot">
       <h2>CarePilot writes the care report after a nurse talks it through.</h2>
-      <p>Writing up a shift used to take each nurse two and a half hours. In the three German care homes that use it, it takes 30 minutes.</p>
+      <ul class="figs">
+        <li><b><s>2.5 hours</s> 30 min</b> <span>of writing per nurse, per shift</span></li>
+        <li><b>3</b> <span>care homes in Germany</span></li>
+      </ul>
       <p class="fine">Speech-to-text, and a documentation model fine-tuned on more than 10,000 annotated reports.</p>
     </article>
 
     <article class="job" data-clip="nurseplus-ask" data-name="Ask">
       <h2>Ask is where nurses go with a question, in German or in English.</h2>
-      <p>It has answered more than 18,800 of them for 3,700 nurses, about care, the language and paperwork. Tap a German word and it tells you what it means.</p>
+      <ul class="figs">
+        <li><b>18,800+</b> <span>questions answered</span></li>
+        <li><b>3,700+</b> <span>nurses asking</span></li>
+      </ul>
+      <p>They ask about care, the language and paperwork. Tap a German word and it tells you what it means.</p>
       <p class="fine">Retrieval with sources, and a small local model that sorts what people ask about.</p>
     </article>
 
     <article class="job" data-clip="nurseplus-home" data-name="Learn">
       <h2>Learn teaches the German a nurse needs at work.</h2>
-      <p>Nurses have spent more than 7,000 hours in it. The episodes are short, and some are about life outside work, like opening a bank account.</p>
+      <ul class="figs">
+        <li><b>7,000+</b> <span>hours of learning</span></li>
+        <li><b>84,000+</b> <span>episodes finished</span></li>
+      </ul>
+      <p>The episodes are short, and some are about life outside work, like opening a bank account.</p>
       <p class="fine">Roleplay episodes, daily goals and reminders, all run from a CMS.</p>
     </article>
 
     <article class="job job-chart" data-clip="nurseplus-home" data-same>
       <h2>More than 6,800 nurses have joined since March.</h2>
       <div class="chart" data-chart role="img" aria-label="Nurses on the app, week by week: about 100 in early March 2026, more than 6,800 by the end of November."></div>
+      <ul class="figs">
+        <li><b>30%+</b> <span>come back</span></li>
+        <li><b>10%</b> <span>better retention at eight weeks</span></li>
+      </ul>
       <p class="fine">I set up the analytics as well: six pipelines from Firebase and BigQuery that fill the weekly report.</p>
     </article>
 
-    <article class="job" data-clip="zenea-caregiver zenea-parent" data-name="Zenea">
-      <h2>At Zenea, the caregiver talks for a minute and the parents can read about the day.</h2>
-      <p>Zenea places trained caregivers with families. She has one app, the parents have the other, and I work on both.</p>
-      <p class="fine">React Native and Expo. This is the latest prototype, with an invented family.</p>
-    </article>
-
     <article class="job" data-clip="pathways-phone" data-name="Pathways">
-      <h2>Pathways finds nurses a job abroad and shows them how to get there.</h2>
+      <h2>Pathways finds people a job abroad and shows them how to get there.</h2>
+      <ul class="figs">
+        <li><b>280,000+</b> <span>live jobs</span></li>
+        <li><b>6</b> <span>countries</span></li>
+      </ul>
       <p>Every job comes with its visa route. Add a résumé and it tells you what's missing for that job. It's live at <a href="https://pathways.borderplus.co" target="_blank" rel="noopener">pathways.borderplus.co</a>.</p>
       <p class="fine">Shown with an invented nurse and her résumé.</p>
     </article>
 
-    <article class="job" data-clip="desk-phone" data-name="applications desk">
-      <h2>My applications desk does the legwork of business development, then asks me.</h2>
-      <p>It reads job ads, matches each one to a candidate, prepares the application, follows up and sorts the replies. Nothing goes out until I've said yes.</p>
-      <p class="fine">Python and Claude. A recreation with invented names and hospitals.</p>
+    <article class="job" data-clip="zenea-caregiver zenea-parent" data-name="Zenea">
+      <h2>At Zenea, the caregiver says how the day is going and the parents can read it at work.</h2>
+      <ul class="figs">
+        <li><b>16 sec</b> <span>for a typical voice note</span></li>
+        <li><b>1,000+</b> <span>notes recorded in training</span></li>
+      </ul>
+      <p>Zenea places trained caregivers with families. She has one app, the parents have the other, and I work on both.</p>
+      <p class="fine">React Native and Expo. This is the latest prototype, with an invented family.</p>
     </article>
 
     <article class="job" data-clip="ads-phone" data-name="Ads Agent">
       <h2>With the Ads Agent at Pixis, marketers could just ask their ad account.</h2>
-      <p>It used our optimisation models as its tools, so it answered with numbers and could move the budget too. Work that took one to two hours came down to 10 to 15 minutes.</p>
+      <ul class="figs">
+        <li><b><s>1–2 hours</s> 10–15 min</b> <span>to turn a campaign around</span></li>
+        <li><b>300+</b> <span>brands on the platform</span></li>
+      </ul>
+      <p>It used our optimisation models as its tools, so it answered with numbers and could move the budget too.</p>
       <p class="fine">MCP and tool calling, on Meta and Google Ads. A recreation with invented campaigns.</p>
     </article>
 
@@ -155,6 +187,6 @@
 </footer>
 
 <script src="assets/mis.js?v=1" defer></script>
-<script src="assets/home.js?v=1" defer></script>
+<script src="assets/home.js?v=2" defer></script>
 </body>
 </html>
